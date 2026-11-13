@@ -58,7 +58,7 @@ export async function createSession(res: Response, userId: string, req: Request)
   const token = randomToken(32);
   const csrf = randomToken(24);
   await prisma.session.create({ data: { id: sha256(token), userId, csrf, ip: req.ip, ua: (req.get('user-agent') ?? '').slice(0, 200), expiresAt: new Date(Date.now() + SESSION_HOURS * 3600_000) } });
-  res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: env.isProd, path: '/', maxAge: SESSION_HOURS * 3600_000 });
+  res.cookie(COOKIE, token, { httpOnly: true, sameSite: env.cookieSameSite, secure: env.isProd || env.cookieSameSite === 'none', path: '/', maxAge: SESSION_HOURS * 3600_000 });
   return csrf;
 }
 

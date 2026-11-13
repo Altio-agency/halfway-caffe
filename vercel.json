@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm install",
-  "buildCommand": "npm run build",
-  "outputDirectory": "apps/web/out"
+  "buildCommand": "npm run vercel-build -w @halfway/api && npm run build",
+  "outputDirectory": "apps/web/out",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/uploads/:path*", "destination": "/api" },
+    { "source": "/sitemap.xml", "destination": "/api" },
+    { "source": "/robots.txt", "destination": "/api" }
+  ],
+  "functions": { "api/index.ts": { "maxDuration": 30, "includeFiles": "apps/api/prisma/client/**" } },
+  "crons": [{ "path": "/api/cron/maintenance", "schedule": "0 3 * * *" }]
 }

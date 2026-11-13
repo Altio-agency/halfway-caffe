@@ -14,6 +14,8 @@ export const env = {
   port: Number(process.env.PORT ?? 4000),
   siteOrigin: (process.env.SITE_ORIGIN ?? 'http://localhost:4000').replace(/\/$/, ''),
   corsOrigins: list(process.env.CORS_ORIGINS, ['http://localhost:3100']),
+  // 'none' is needed when the site and the API are on different domains (e.g. two *.vercel.app projects); it requires HTTPS.
+  cookieSameSite: (process.env.COOKIE_SAMESITE === 'none' ? 'none' : 'lax') as 'none' | 'lax',
   sessionSecret: process.env.SESSION_SECRET ?? '',
   ipSalt: process.env.IP_HASH_SALT ?? '',
   adminEmail: process.env.ADMIN_EMAIL ?? 'owner@halfway.example',
