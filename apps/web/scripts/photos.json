@@ -1,0 +1,161 @@
+{
+  "hero-latte": {
+    "id": 6205779,
+    "aspect": 0.84,
+    "focus": [
+      0.4,
+      0.5
+    ],
+    "alt": "Top-down latte with a rosetta in a yellow cup, held in two hands"
+  },
+  "pour-yellow": {
+    "id": 6205641,
+    "aspect": 0.8,
+    "alt": "Barista pouring milk into a yellow cup"
+  },
+  "flat-white": {
+    "id": 302899,
+    "aspect": 1,
+    "alt": "Flat white with latte art held in one hand"
+  },
+  "honey-latte": {
+    "id": 4927237,
+    "aspect": 1,
+    "alt": "Latte art being finished above a steaming cup"
+  },
+  "tartine": {
+    "id": 30427313,
+    "aspect": 1,
+    "alt": "Avocado tartine with a poached egg on a plate"
+  },
+  "breakfast": {
+    "id": 34314067,
+    "aspect": 1,
+    "alt": "Breakfast plate with avocado, egg and a pancake next to black coffee"
+  },
+  "croissant": {
+    "id": 19296861,
+    "aspect": 1,
+    "alt": "Golden butter croissant on a wooden board"
+  },
+  "croissant-2": {
+    "id": 9725746,
+    "aspect": 0.8,
+    "alt": "A croissant on a napkin on a pale wooden table"
+  },
+  "mint-tea": {
+    "id": 3889844,
+    "aspect": 1,
+    "alt": "Moroccan mint tea in a glass with sugar cubes on the saucer"
+  },
+  "teapot": {
+    "id": 30906049,
+    "aspect": 1.5,
+    "alt": "Silver Moroccan teapot with two tea glasses and fresh mint"
+  },
+  "cold-brew": {
+    "id": 2775860,
+    "aspect": 1,
+    "alt": "Iced cold brew in a glass on a sunlit table"
+  },
+  "iced-coffee": {
+    "id": 28901490,
+    "aspect": 0.8,
+    "alt": "Iced coffee poured over ice at a cafe counter"
+  },
+  "iced-marble": {
+    "id": 17576001,
+    "aspect": 0.8,
+    "alt": "Iced coffee in a glass on a marble table in the sun"
+  },
+  "sandwich-baguette": {
+    "id": 30790363,
+    "aspect": 1.5,
+    "alt": "Baguette sandwich with ham and cucumber in a paper bag"
+  },
+  "sandwich-ciabatta": {
+    "id": 5112594,
+    "aspect": 1,
+    "alt": "Ciabatta sandwiches with salad on a wooden board"
+  },
+  "sandwich-seeded": {
+    "id": 6169449,
+    "aspect": 0.8,
+    "alt": "Toasted sandwich on baking paper"
+  },
+  "wrap": {
+    "id": 6605340,
+    "aspect": 0.8,
+    "alt": "Halved wrap sandwich on a wooden board"
+  },
+  "lunch-arch": {
+    "id": 29795731,
+    "aspect": 0.8,
+    "alt": "Cafe interior with a large arched window and plants"
+  },
+  "interior-window": {
+    "id": 34896773,
+    "aspect": 1.33,
+    "alt": "Cafe with tall windows, plants and wooden chairs"
+  },
+  "interior-top": {
+    "id": 4913484,
+    "aspect": 0.8,
+    "alt": "Cafe seen from above with wooden tables and chairs"
+  },
+  "interior-cafe": {
+    "id": 33794446,
+    "aspect": 0.8,
+    "alt": "Bright cafe with small wooden tables and black chairs"
+  },
+  "interior-night": {
+    "id": 16051801,
+    "aspect": 0.8,
+    "alt": "Cafe tables and chairs lit warmly in the evening"
+  },
+  "roaster": {
+    "id": 894695,
+    "aspect": 1.5,
+    "alt": "Coffee beans turning in a roasting drum"
+  },
+  "beans-pour": {
+    "id": 4264047,
+    "aspect": 1.5,
+    "alt": "Freshly roasted beans pouring out of a roaster into a tray"
+  },
+  "beans-gauge": {
+    "id": 4940744,
+    "aspect": 1.5,
+    "alt": "Roasted coffee beans with a metal probe"
+  },
+  "beans-wok": {
+    "id": 2711959,
+    "aspect": 1.5,
+    "alt": "Beans hand-roasting in a pan"
+  },
+  "pour-over": {
+    "id": 15672170,
+    "aspect": 0.8,
+    "alt": "Gooseneck kettle pouring water over a V60 dripper"
+  },
+  "filter-coffee": {
+    "id": 29498509,
+    "aspect": 1.5,
+    "alt": "Pour-over dripper with used grounds next to a small cup"
+  },
+  "blue-door": {
+    "id": 6431895,
+    "aspect": 0.8,
+    "alt": "Blue arched Moroccan door"
+  },
+  "blue-street": {
+    "id": 18767569,
+    "aspect": 1.5,
+    "alt": "Blue painted houses with steps in a Moroccan town"
+  },
+  "barista-hands": {
+    "id": 7487381,
+    "aspect": 1.5,
+    "alt": "Barista pouring milk into a cup on a speckled counter"
+  }
+}

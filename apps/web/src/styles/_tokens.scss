@@ -1,0 +1,41 @@
+// Design tokens. A buyer re-brands by editing these (generated from brand.config in a later step).
+:root {
+  --ink: #1c1612;
+  --ink-2: #2a2119;
+  --ink-3: #3a2f25;
+  --accent: #f2b233;
+  --accent-deep: #d99a1c;
+  --page: #f5f0e8;
+  --surface: #ffffff;
+  --soft: #fbe7b6;
+  --muted: #6a6157;
+  --line: #e6dccb;
+  --ok: #2f7d4f;
+  --ok-soft: #dff1e5;
+  --warn: #b5651d;
+  --bad: #b3392f;
+
+  --radius-s: 12px;
+  --radius-m: 18px;
+  --radius-l: 24px;
+  --radius-xl: 36px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1240px;
+  --shadow-s: 0 1px 2px rgb(28 22 18 / 6%), 0 4px 14px rgb(28 22 18 / 6%);
+  --shadow-m: 0 8px 30px rgb(28 22 18 / 12%);
+  --shadow-l: 0 24px 60px rgb(28 22 18 / 22%);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 160ms;
+  --t-med: 280ms;
+  --t-slow: 600ms;
+
+  --font-head: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+html[dir='rtl'] {
+  --font-head: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}

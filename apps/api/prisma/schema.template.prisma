@@ -1,0 +1,396 @@
+// Single source of truth. `npm run db:schema` renders prisma/generated/schema.prisma for the chosen engine
+// (DB_PROVIDER=sqlite for local/demo, DB_PROVIDER=mysql for production). Only types that exist in both engines are used:
+// strings instead of enums, Json for translated text, Int for money (MAD, VAT included).
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../client"
+}
+
+datasource db {
+  provider = "__PROVIDER__"
+  url      = env("DATABASE_URL")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model StaffUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  role         String    @default("barista") // owner | manager | barista | server
+  passwordHash String
+  totpSecret   String?
+  totpEnabled  Boolean   @default(false)
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+  sessions     Session[]
+}
+
+model Session {
+  id        String    @id // sha256 of the cookie token
+  userId    String
+  user      StaffUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  csrf      String
+  ip        String?
+  ua        String?
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  lastSeen  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String
+  action     String
+  entity     String
+  entityId   String?
+  detail     Json?
+  ip         String?
+  at         DateTime @default(now())
+
+  @@index([at])
+}
+
+model Category {
+  id     String  @id @default(cuid())
+  slug   String  @unique
+  name   Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+  items  Item[]
+}
+
+model Item {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  name       Json
+  desc       Json
+  price      Int
+  vatRate    Float    @default(0.1)
+  img        String   @default("")
+  available  Boolean  @default(true)
+  soldOut    Boolean  @default(false)
+  stock      Int? // null = unlimited
+  dailyLimit Int?
+  badge      String? // new | today
+  periods    String   @default("morning,midday,evening")
+  diet       String   @default("")
+  allergens  String   @default("")
+  options    String   @default("") // size,milk,extras
+  prep       Int      @default(5)
+  sort       Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model OptionChoice {
+  id     String  @id @default(cuid())
+  grp    String // size | milk | extra
+  key    String
+  name   Json
+  delta  Int     @default(0)
+  sort   Int     @default(0)
+  active Boolean @default(true)
+
+  @@unique([grp, key])
+}
+
+model Customer {
+  id        String      @id @default(cuid())
+  phone     String      @unique // +2126XXXXXXXX
+  name      String?
+  email     String?
+  noShows   Int         @default(0)
+  blocked   Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  orders    Order[]
+  member    ClubMember?
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  ref           String      @unique // unguessable token used in the customer link
+  code          String      @unique // A28, shown to humans
+  customerId    String
+  customer      Customer    @relation(fields: [customerId], references: [id])
+  type          String // pickup | delivery | table
+  status        String      @default("received") // received | accepted | preparing | ready | out | collected | cancelled | rejected | no_show
+  payMethod     String // pickup | cod
+  slotStart     DateTime
+  name          String
+  phone         String
+  note          String?
+  tableNo       String?
+  address       String?
+  zone          String?
+  subtotal      Int
+  fee           Int         @default(0)
+  discount      Int         @default(0)
+  total         Int
+  promo         String?
+  wantStamp     Boolean     @default(true)
+  stampGranted  Boolean     @default(false)
+  paidAt        DateTime?
+  collectedAt   DateTime?
+  lang          String      @default("en")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  lines         OrderLine[]
+  events        OrderEvent[]
+
+  @@index([status])
+  @@index([slotStart])
+  @@index([createdAt])
+}
+
+model OrderLine {
+  id      String  @id @default(cuid())
+  orderId String
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  kind    String // menu | bean | combo
+  itemId  String?
+  name    Json
+  labels  Json?
+  note    String?
+  unit    Int
+  qty     Int
+  img     String?
+}
+
+model OrderEvent {
+  id         String   @id @default(cuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  fromStatus String?
+  toStatus   String
+  actor      String
+  reason     String?
+  at         DateTime @default(now())
+}
+
+model SlotUsage {
+  id        String   @id @default(cuid())
+  slotStart DateTime @unique
+  used      Int      @default(0)
+}
+
+model ClubMember {
+  id         String       @id @default(cuid())
+  customerId String       @unique
+  customer   Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  stamps     Int          @default(0)
+  redeemed   Int          @default(0)
+  birthday   String?
+  createdAt  DateTime     @default(now())
+  events     StampEvent[]
+}
+
+model StampEvent {
+  id        String     @id @default(cuid())
+  memberId  String
+  member    ClubMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  orderId   String?
+  delta     Int
+  actor     String
+  reason    String
+  at        DateTime   @default(now())
+}
+
+model Bean {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  name       Json
+  origin     Json
+  farm       Json
+  altitude   String
+  process    Json
+  variety    String
+  roast      Int      @default(2)
+  notes      Json
+  batch      Int
+  roastedAt  DateTime
+  shelfDays  Int      @default(21)
+  price250   Int
+  price1000  Int
+  img        String   @default("")
+  badge      Json?
+  uses       String   @default("filter")
+  desc       Json
+  active     Boolean  @default(true)
+  stock      Int?
+  sort       Int      @default(0)
+}
+
+model PickupPlan {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  beanSlug  String
+  everyWeeks Int
+  weekday   Int
+  status    String   @default("active") // active | paused | cancelled
+  createdAt DateTime @default(now())
+}
+
+model DeliveryZone {
+  id     String  @id @default(cuid())
+  key    String  @unique
+  name   Json
+  fee    Int
+  min    Int
+  active Boolean @default(true)
+}
+
+model Cupping {
+  id        String            @id @default(cuid())
+  slug      String            @unique
+  title     Json
+  desc      Json
+  startsAt  DateTime
+  minutes   Int
+  seats     Int
+  price     Int
+  img       String            @default("")
+  langs     String            @default("EN")
+  steps     Json
+  active    Boolean           @default(true)
+  bookings  CuppingBooking[]
+}
+
+model CuppingBooking {
+  id        String   @id @default(cuid())
+  cuppingId String
+  cupping   Cupping  @relation(fields: [cuppingId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String
+  guests    Int
+  waitlist  Boolean  @default(false)
+  status    String   @default("booked") // booked | cancelled | attended | no_show
+  createdAt DateTime @default(now())
+}
+
+model DiningTable {
+  id      String @id @default(cuid())
+  label   String @unique
+  qrToken String @unique
+  seats   Int    @default(4)
+  area    String @default("inside")
+}
+
+model TableBooking {
+  id        String   @id @default(cuid())
+  date      String // YYYY-MM-DD in cafe time
+  time      String // HH:MM
+  guests    Int
+  area      String
+  name      String
+  phone     String
+  note      String?
+  remind    Boolean  @default(true)
+  status    String   @default("booked") // booked | arrived | cancelled | no_show
+  tableId   String?
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}
+
+model GiftCard {
+  id         String    @id @default(cuid())
+  code       String    @unique
+  amount     Int
+  design     String
+  toName     String
+  message    String?
+  byName     String
+  phone      String
+  collectOn  DateTime
+  paidAt     DateTime?
+  redeemedAt DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       Json
+  excerpt     Json
+  body        Json // array of translated paragraphs
+  quote       Json
+  img         String   @default("")
+  author      String
+  minutes     Int
+  cat         Json
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+}
+
+model Faq {
+  id     String  @id @default(cuid())
+  grp    String
+  q      Json
+  a      Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  status    String   @default("new") // new | answered | spam
+  createdAt DateTime @default(now())
+}
+
+model ConsentLog {
+  id        String   @id @default(cuid())
+  anonId    String
+  analytics Boolean
+  maps      Boolean
+  ipHash    String
+  at        DateTime @default(now())
+}
+
+model DataRequest {
+  id        String   @id @default(cuid())
+  kind      String // export | del | fix | object
+  phone     String
+  email     String?
+  details   String?
+  status    String   @default("open") // open | verified | done | rejected
+  dueAt     DateTime
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Promo {
+  id      String  @id @default(cuid())
+  code    String  @unique
+  percent Int
+  active  Boolean @default(true)
+  uses    Int     @default(0)
+}
+
+model Counter {
+  key String @id
+  n   Int    @default(0)
+}
