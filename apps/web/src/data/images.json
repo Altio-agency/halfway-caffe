@@ -1,0 +1,404 @@
+{
+ "hero-latte": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "w": 1200,
+  "h": 1429,
+  "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBACdASoQABMAPu1iqU2ppaOiMAgBMB2JbACdMoMYA0hNa17IxGmd6ywA/maEAiOrTZVakqP+oZrrLSAufoCBDXUPxDK0k2VWeVziYyU7WPNnMMymDqpAa7q+KRStZdZNyltgYvsdMnYY6lt8t4WyKmX9+CFlvjwSPBPYO3uC80rTi9nQ0/P0vuB/WcMLTj+htZywttSfU/b3g3kW+0OWEaAAAA==",
+  "alt": "Top-down latte with a rosetta in a yellow cup, held in two hands",
+  "source": "https://www.pexels.com/photo/6205779/"
+ },
+ "pour-yellow": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbAC7L144ABupZpetbPINaprbRAAA/qX+CJmWuod5Gd+3LzSxaRpLQGVDl7J15qwQ0ZZ8HLaRVEYraokZ3qqtlboz/E3PtO1uDCWho2xiVbBpvAkrgG1zFr88P07jdPWtGdAUhWPvuuwrD8xe6zg26gl8/4M+i+rPFaCNMAA=",
+  "alt": "Barista pouring milk into a yellow cup",
+  "source": "https://www.pexels.com/photo/6205641/"
+ },
+ "flat-white": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAgCdASoQABAAA4BaJZgC7AYtzy192t3PqKSLAAD+6vOpxJkdeOA7hj4e3t8tygEg8Q3PtQCrSnbyQXnQnhrdhdl+wg3WxKjCaDXwxyv8JD3+1J1xUT0WWK5C2ejEg5H17T9hdZSsN0AAAAA=",
+  "alt": "Flat white with latte art held in one hand",
+  "source": "https://www.pexels.com/photo/302899/"
+ },
+ "honey-latte": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwAgCdASoQABAAA4BaJQBOkCYwUw5H5mTWAADv5UMq42eDM5Iig/Vp3DnBb5WFi6N9vO/qtdOxDaQy5Exr8awPl8uIUhjl7kdxo9IGBz7JqqBPWVOMftxchcGwhtJ5fVUZnR8DmMTMj1hDvQ+2R+AO2OPaoBbxuAA=",
+  "alt": "Latte art being finished above a steaming cup",
+  "source": "https://www.pexels.com/photo/4927237/"
+ },
+ "tartine": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwAgCdASoQABAAA4BaJbACdAYulkz8aIMl5s0wAP5mrHxZDo8xjC4wtw7wD0kWdqj9HJz+vLpUwMDQQk9XbFizzGpds/5bQPgRRo++LOTLEWvepkTFup+PcnbfJ6XZpe2Ob5ejc2CvCa3bsfTUP6cM+uWsuqr6+pnpnYO5T5oAAA==",
+  "alt": "Avocado tartine with a poached egg on a plate",
+  "source": "https://www.pexels.com/photo/30427313/"
+ },
+ "breakfast": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwAgCdASoQABAAA4BaJbACdH8Aglx1GfWOM5wAAP7sVAnF80uPzWnLMmmt+Ljb25POIl3vI33JETyRYxg7JAjIw255nOIyv8xj330vAif5MpmDhzNjnx4WJQkSBfUZE4MBJyhbWFEwfh4NB+1VW9nvCAZAQNCe/rxJIihS8Xoi7gAA",
+  "alt": "Breakfast plate with avocado, egg and a pancake next to black coffee",
+  "source": "https://www.pexels.com/photo/34314067/"
+ },
+ "croissant": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwAgCdASoQABAAA4BaJbACdLoAEJsUrQacKk3OjQAA/tC5htLJXgm3L0Ahvddy6JpLQbp/7fF7VpON6PZxX658/sVY5mT0sMrdy+N5jobXLeRedKpN5IE2xOJRHpDBibt7pbspjfUSfKY4u9UpIBweygAAAA==",
+  "alt": "Golden butter croissant on a wooden board",
+  "source": "https://www.pexels.com/photo/19296861/"
+ },
+ "croissant-2": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBadBDvjTL3LT78IAP7DwL4mcVC9jZlF2rSVdgUTXX9sIksY8gTXKLRkvClA32ECisCl+qJ8Oegq9sag55wA",
+  "alt": "A croissant on a napkin on a pale wooden table",
+  "source": "https://www.pexels.com/photo/9725746/"
+ },
+ "mint-tea": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQAgCdASoQABAAA4BaJbACdAEC0gpwqbzdfgAA/uzfrAMK5xaeqcRDLgqqLl9OVP/DmzZ9c/fHIoMKCN9Fcj8TUJNATfqfYpwbDtVV/aSEDrgc/e3e6bP9sK62l2k88GtgcqNqwPEnZTPEvXRLZshpibq548obEyBAkAAA",
+  "alt": "Moroccan mint tea in a glass with sugar cubes on the saucer",
+  "source": "https://www.pexels.com/photo/3889844/"
+ },
+ "teapot": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJZgCdACXo3nWMADiZxmOH3GKZ5OiELv7Qcs8aiV2Qu7p/PFKfI4My65PfwTA1xKARHlwsmFEasJzIUIi6FpW71MRDzQAAAA=",
+  "alt": "Silver Moroccan teapot with two tea glasses and fresh mint",
+  "source": "https://www.pexels.com/photo/30906049/"
+ },
+ "cold-brew": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAgCdASoQABAAA4BaJbACsAdwLelxkGg63aMKSAD+0n86kB7j2rfTNcSNO08rIQfS1UMIkN6cVKTwhOsOk6AFiF+vLklZdBrsTBZkMvQvIkQwI0uHVMfl/DrayCyTSfBQbN+3K2k11xcIP+mm2fXB+bt4U4IFmjFoAA==",
+  "alt": "Iced cold brew in a glass on a sunlit table",
+  "source": "https://www.pexels.com/photo/2775860/"
+ },
+ "iced-coffee": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgZYJ0AYvZ+cp0wx9Z7DsAAP4uI6E/r1HOMF4HunIuB6ltRiABoarWRtvG4FKsi1ahwiazccUfQzYcUC7eaSsXtOz1uWK/6LXWh9TMVRT2oCtauVT6JgtQzF6N3Ekz6HVxuwDi8hLd9r1Y5VR4nYAAAA==",
+  "alt": "Iced coffee poured over ice at a cafe counter",
+  "source": "https://www.pexels.com/photo/28901490/"
+ },
+ "iced-marble": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagC7LwAB0Z/jX83CMITSD0kAAP7i6JQ9q6RaRUO7hQBoQJ9v7VwTKXzp7mAChjcnS3ayRmhcQ7ce+pgVnYCUC5unVUiqT/EE1J6gYov9NAnOD2JOynJJUUDhFctRdrT2Tc6R47TYy//MWGnd3oSQXUAAAA==",
+  "alt": "Iced coffee in a glass on a marble table in the sun",
+  "source": "https://www.pexels.com/photo/17576001/"
+ },
+ "sandwich-baguette": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAsAA4BaJYgCdADiVg+bJylAAP7zXcRVrPqHgRD7IeGDvmRqF8oX1CqlLdipVpgJ+vLGEtbonjPF1e1yqUHMxC8xw623vtO3rJZi2yWmllDshpxRUvq7a5l3YyU/ekAAAA==",
+  "alt": "Baguette sandwich with ham and cucumber in a paper bag",
+  "source": "https://www.pexels.com/photo/30790363/"
+ },
+ "sandwich-ciabatta": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAQCdASoQABAAA4BaJaACdAYvqhsp/AD83fZG76KtLUDhqp0X0CT4YR037ybfZIG94sRBAZ4R+/Iu59STfr4zyLCd+oWTg0I9EwDmgZWE5ZTK36MJA8srzXZTD4UR/tSIADl/OeUHy2xgr/tjtwoq+tJyBzvwxSdmJ9/3cjDrv9ykAAA=",
+  "alt": "Ciabatta sandwiches with salad on a wooden board",
+  "source": "https://www.pexels.com/photo/5112594/"
+ },
+ "sandwich-seeded": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JagCdABuzT+YGaWpUUz9PJAD+SvCXrjey8+gX8Pkw2IWgUIg9ihxuDyTLb7aVAj+Kd8r3OXMxdw3ISD8jXzWLSgHjxXmOfJSQIKFfbIBarNeziFjEasLc6e3oEeeX8NvUuQ896Bm9W9Sc+sdjCxwXhUAAAA==",
+  "alt": "Toasted sandwich on baking paper",
+  "source": "https://www.pexels.com/photo/6169449/"
+ },
+ "wrap": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABQAPu1iqU2ppaQiMAgBMB2JQBig4AA6c7vuPOYx9qJ7wAD+77gPe2e4zG1KMu+KEHml0xv17wdKskSwTg+F+kt52RSDYwMLb8H6IoA7d5LOdlMlYSAjrQNiJgrNdrQOBVDFDbdatVyOk9whclUAAAA=",
+  "alt": "Halved wrap sandwich on a wooden board",
+  "source": "https://www.pexels.com/photo/6605340/"
+ },
+ "lunch-arch": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgO4Agc7Fpt+t+O4Hpq0QAAP7aILmcUGMZiEOf69pZX7CDqUKEj5hOb91mF2FgX8JgSujUxoeWNW6A2C9cZX5QxUmgisETR5m+UX4xZtublIXSrn/e3e8oDlAq+Ls6g7ORktaMgAAA",
+  "alt": "Cafe interior with a large arched window and plants",
+  "source": "https://www.pexels.com/photo/29795731/"
+ },
+ "interior-window": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1203,
+  "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAwAA4BaJZQCsAfwBcBQIElxUAD+5sq5T2dvA83f46TcvhJQK2cZgDEH1+UbFuF6KJXxYU+KArL0j3/KBw2m6R1/Ux5Blniq1RRxlE5DEeiiogAAAA==",
+  "alt": "Cafe with tall windows, plants and wooden chairs",
+  "source": "https://www.pexels.com/photo/34896773/"
+ },
+ "interior-top": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBYdv+EX4K2psd09I2Q9FrJCgAD+o0l7+qrvJgsUHblmX0RdzJ14CScAqR6EpzVYgjQIfH5ThdY1/7ee4SKRIOtbDd5Pws6iprub3EFyw7ZcClDhPU29wpwIvcRadQKft7Qx89ims7TLh4WBGBkD7x6EHk+0K+LH0boe0WRaAAAA",
+  "alt": "Cafe seen from above with wooden tables and chairs",
+  "source": "https://www.pexels.com/photo/4913484/"
+ },
+ "interior-cafe": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZQDE2YqqyUPpOkMiYm10swAA/rN5eDgydyzZAGYrN6lW9EYoQeQgzUptwKazMh1yrDhx0Hp6sVTl5t0hI+EpfVuevZt/j5B4MXdF3b+b4xOQpPibCNb4LdtZ7ryH3IqTkU54P3ZMDAAA",
+  "alt": "Bright cafe with small wooden tables and black chairs",
+  "source": "https://www.pexels.com/photo/33794446/"
+ },
+ "interior-night": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC7ABElAiJa4hwbwAD+zclcyoZ3fyqSeruT25p/AYV623Nld8P/32gnEFdnEnus7Bp0DOhlgMW2W/F27NuwfJrmD4tZQHMJVfiT1Hzj6tEcuX6BLvtL86oT6wAA",
+  "alt": "Cafe tables and chairs lit warmly in the evening",
+  "source": "https://www.pexels.com/photo/16051801/"
+ },
+ "roaster": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsAA4BaJYgCdADHztC7BpyAAP70nJMQxIykPUaV64A+5p1lks/zEtnAYmn2osVJxnR0yDC+B8hv1NF8m3pwWgAAAA==",
+  "alt": "Coffee beans turning in a roasting drum",
+  "source": "https://www.pexels.com/photo/894695/"
+ },
+ "beans-pour": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAgCdASoQAAsAA4BaJZQCdAYtBlKduXECkeAAAP7Sd+ORzYjQh2fAOsPK16d5NXJiKDtWBUTVPmlmjwbErdtt4rvF02Of3+yc3p1zKLpe369bn9G0AH7ENfIq+yLUFGJ9IijAAAA=",
+  "alt": "Freshly roasted beans pouring out of a roaster into a tray",
+  "source": "https://www.pexels.com/photo/4264047/"
+ },
+ "beans-gauge": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJYgCdADw3Xm3DdIAAP7p2Cwv4HPJXllKt7VE8OPc1cObyTnKcF+nv5JXqnOrlLgTobwOzIPadTA+IOKdGt5EILw86tT0AAA=",
+  "alt": "Roasted coffee beans with a metal probe",
+  "source": "https://www.pexels.com/photo/4940744/"
+ },
+ "beans-wok": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJYwCdAD1e7USvzYAAP7B1wmVHsj4NXYwYtViHHZYcKtwpiIO3X726HIeanm+26ojDy6E3qeTSu2oZWfrf19RTkzkfPWgAAA=",
+  "alt": "Beans hand-roasting in a pan",
+  "source": "https://www.pexels.com/photo/2711959/"
+ },
+ "pour-over": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwC7MoADX3bh7so81VolkUoAAPy0mSLFyl0e1WyXaH3OT+pFt6nss1oLqySKnsfAWm7AWmrxwDCUCN0m4XWdJB13u8AbWD1zMjH+62TDxXikW3GD6ffOU3/a8DzNfZyX9RNmQES+qpaAAAA=",
+  "alt": "Gooseneck kettle pouring water over a V60 dripper",
+  "source": "https://www.pexels.com/photo/15672170/"
+ },
+ "filter-coffee": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAsAA4BaJbACdAYtplWP8UqcDgAA/scrT3duVOgFAMn8zXprTLqSXo1rkfgfYla43nZG4BMPmXbvhRtREfpVd7JR7Gy4jQlV9FWeJRdTjEAA",
+  "alt": "Pour-over dripper with used grounds next to a small cup",
+  "source": "https://www.pexels.com/photo/29498509/"
+ },
+ "blue-door": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JaACdMoR3IsAAyhTlYd3cr733O8AA/tTnA2VnUm7+KQ42fN4TvlEi74+pnyqO66oxjarbnjTsdK/1dKW09kjOcglYH9DDG7Qm6fxgbuYnkVRYImGpdzKQyKVDAAAA",
+  "alt": "Blue arched Moroccan door",
+  "source": "https://www.pexels.com/photo/6431895/"
+ },
+ "blue-street": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAQCdASoQAAsAA4BaJQBOgBnmi0rkAP55IQxJ0giCqTlYfpqEXPS2laRInKQ+wQk4obGbtZFh0NhD/Y+F/l5PQLIlT0BieucBKdpXBWy8NxoNo9EZhgAA",
+  "alt": "Blue painted houses with steps in a Moroccan town",
+  "source": "https://www.pexels.com/photo/18767569/"
+ },
+ "barista-hands": {
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAsAA4BaJQBOgCBiWUFK3u7CAAD9tA0wWEo1sY8uC3q19Aux3Cgct+EQg0SAc1vUVCWhVQp5PgDLH2bY6WNOXqL6exWaMRFDFKPHSmIyjRuHhrpVjoyoMJ6dvfrgRQAAAA==",
+  "alt": "Barista pouring milk into a cup on a speckled counter",
+  "source": "https://www.pexels.com/photo/7487381/"
+ }
+}

@@ -1,0 +1,11 @@
+/* page-specific styles are appended below as pages are built */
+
+/* ---------- 404 ---------- */
+.nf { min-height: 100dvh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 40px var(--gutter); gap: 8px; }
+.spill { width: min(360px, 80vw); height: auto; }
+.spill__cup { transform-origin: 130px 200px; animation: tip 1.4s var(--ease) 0.2s both; }
+@keyframes tip { 0% { transform: rotate(0); } 55% { transform: rotate(-34deg); } 75% { transform: rotate(-24deg); } 100% { transform: rotate(-30deg); } }
+.spill__puddle { transform-origin: 190px 206px; animation: puddle 1.4s var(--ease) 0.5s both; } .spill__puddle2 { animation: puddle 1.4s var(--ease) 0.9s both; transform-origin: 250px 208px; }
+@keyframes puddle { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+.spill__steam { animation: fadeout 2s 1.6s forwards; } @keyframes fadeout { to { opacity: 0; } }
+.nf__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }

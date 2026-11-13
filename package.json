@@ -1,0 +1,18 @@
+{
+  "name": "halfway-caffe",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:web": "npm run dev -w @halfway/web",
+    "dev:api": "npm run dev -w @halfway/api",
+    "build": "npm run build -w @halfway/web",
+    "start": "npm run start -w @halfway/api",
+    "db:setup": "npm run db:push -w @halfway/api && npm run db:seed -w @halfway/api",
+    "db:seed:catalog": "npm run db:seed -w @halfway/api -- --catalog",
+    "typecheck": "npm run typecheck -w @halfway/web && npm run typecheck -w @halfway/api",
+    "i18n": "npm run i18n -w @halfway/web",
+    "images": "npm run images -w @halfway/web",
+    "test": "npm run test -w @halfway/api",
+    "check": "npm run typecheck && npm run i18n && npm run test"
+  }
+}
