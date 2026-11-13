@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
+    "vercel-build": "tsx scripts/make-schema.ts --provider=postgresql && prisma generate --schema prisma/generated/schema.prisma",
     "db:schema": "tsx scripts/make-schema.ts",
     "db:push": "tsx scripts/make-schema.ts && prisma db push --skip-generate --schema prisma/generated/schema.prisma && prisma generate --schema prisma/generated/schema.prisma",
     "db:seed": "tsx prisma/seed.ts",
@@ -32,6 +33,7 @@
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
     "@prisma/client": "^6.19.3",
+    "@vercel/blob": "^2.9.0",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",

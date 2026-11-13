@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import multer from 'multer';
+import { saveUpload } from '../lib/storage.js';
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -225,8 +226,7 @@ content.post('/media', edit, upload.single('file'), wrap(async (req, res) => {
   const meta = await sharp(req.file.buffer).metadata().catch(() => null);
   if (!meta?.width || !meta.height || meta.width < 600) throw bad('The image must be at least 600 px wide', 'too_small');
   const id = randomToken(9).replace(/[^a-zA-Z0-9]/g, 'x');
-  fs.mkdirSync(env.uploads, { recursive: true });
-  for (const w of [480, 960, 1440]) if (w <= Math.max(meta.width, 480)) await sharp(req.file.buffer).rotate().resize({ width: Math.min(w, meta.width), withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(env.uploads, `${id}-${w}.webp`)); // EXIF is dropped by default
+  for (const w of [480, 960, 1440]) if (w <= Math.max(meta.width, 480)) await saveUpload(`${id}-${w}.webp`, await sharp(req.file.buffer).rotate().resize({ width: Math.min(w, meta.width), withoutEnlargement: true }).webp({ quality: 80 }).toBuffer()); // EXIF is dropped by default
   await audit(req, 'media.upload', 'media', id);
   res.status(201).json({ name: `u:${id}`, widths: [480, 960, 1440].filter((w) => w <= Math.max(meta.width!, 480)), w: meta.width, h: meta.height });
 }));

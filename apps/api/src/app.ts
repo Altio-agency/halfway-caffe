@@ -15,6 +15,8 @@ import { pub } from './routes/public.js';
 import { ops } from './routes/admin-ops.js';
 import { content } from './routes/admin-content.js';
 import { buildRobots, buildSitemap } from './seo.js';
+import { runMaintenance } from './lib/maintenance.js';
+import { blobUrl, useBlob } from './lib/storage.js';
 
 export const log = pino({ level: env.isTest ? 'silent' : env.isProd ? 'info' : 'warn', redact: ['req.headers.cookie', 'req.headers.authorization'] });
 
@@ -31,6 +33,13 @@ export function createApp() {
   app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); res.set('X-Robots-Tag', 'noindex'); next(); });
   app.use('/api/public', jsonOnly, pub);
   app.use('/api/admin', jsonOnly, limits.admin, ops, content);
+  // Vercel Cron calls this daily with "Authorization: Bearer $CRON_SECRET" (set CRON_SECRET in the project).
+  app.get('/api/cron/maintenance', async (req, res, next) => {
+    try {
+      if (!process.env.CRON_SECRET || req.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) throw new HttpError(401, 'Unauthorized', 'unauthorized');
+      res.json({ ok: true, ...(await runMaintenance()) });
+    } catch (e) { next(e); }
+  });
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'Not found', 'not_found')));
 
   /* ---------- SEO files generated from the database */
@@ -38,6 +47,13 @@ export function createApp() {
   app.get('/robots.txt', (_req, res) => { res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(buildRobots()); });
 
   /* ---------- uploaded photos (random names, safe to cache hard) + static website */
+  // The site may live on another origin (e.g. the static site on its own Vercel project), so photos must be embeddable cross-origin.
+  app.use('/uploads', (_req, res, next) => { res.set('Cross-Origin-Resource-Policy', 'cross-origin'); next(); });
+  if (useBlob) {
+    app.get(/^\/uploads\/([a-zA-Z0-9]+-\d+\.webp)$/, async (req, res, next) => {
+      try { const u = await blobUrl(req.params[0]); u ? res.set('Cache-Control', 'public, max-age=31536000, immutable').redirect(302, u) : next(new HttpError(404, 'Not found', 'not_found')); } catch (e) { next(e); }
+    });
+  }
   app.use('/uploads', express.static(env.uploads, { maxAge: '365d', immutable: true, index: false, dotfiles: 'deny', setHeaders: (r) => r.setHeader('X-Content-Type-Options', 'nosniff') }));
   if (fs.existsSync(env.webOut)) {
     app.use((req, res, next) => { if (req.path.startsWith('/admin')) { res.set('X-Robots-Tag', 'noindex, nofollow'); res.set('Cache-Control', 'no-store'); } next(); });
