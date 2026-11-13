@@ -1,6 +1,7 @@
 {
   "name": "halfway-caffe",
   "private": true,
+  "type": "module",
   "workspaces": ["apps/*"],
   "scripts": {
     "dev:web": "npm run dev -w @halfway/web",
