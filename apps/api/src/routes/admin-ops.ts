@@ -3,7 +3,7 @@ import { z } from 'zod';
 import QRCode from 'qrcode';
 import { prisma } from '../db.js';
 import { env } from '../env.js';
-import { COOKIE, ROLES, attemptLogin, audit, checkPassword, createSession, failTotp, hashPassword, makeTicket, newTotpSecret, otpauthUrl, passwordProblems, readTicket, requireAuth, verifyTotp } from '../auth.js';
+import { COOKIE, ROLES, attemptLogin, audit, checkPassword, createSession, failTotp, hashPassword, makeTicket, newTotpSecret, otpauthUrl, passwordProblems, readTicket, requireAuth, verifyTotp, verifyTotpOnce } from '../auth.js';
 import { HttpError, bad, conflict, csvCell, forbidden, hashIp, notFound, parse, phoneSchema, sha256 } from '../lib/util.js';
 import { getSettings } from '../lib/settings.js';
 import { dayString, offsetMinutes, tzParts, zonedToUtc } from '../lib/time.js';
@@ -34,7 +34,7 @@ ops.post('/auth/totp', limits.login, wrap(async (req, res) => {
   const user = await prisma.staffUser.findUnique({ where: { id } });
   if (!user || !user.active || !user.totpSecret) throw new HttpError(401, 'Sign in again', 'bad_credentials');
   if (user.lockedUntil && user.lockedUntil > new Date()) throw new HttpError(423, 'Too many attempts. Try again in a few minutes.', 'locked');
-  if (!verifyTotp(user.totpSecret, b.code)) { await failTotp(user.id); throw new HttpError(401, 'That code is not right', 'bad_code'); }
+  if (!verifyTotpOnce(user.id, user.totpSecret, b.code)) { await failTotp(user.id); throw new HttpError(401, 'That code is not right', 'bad_code'); }
   await prisma.staffUser.update({ where: { id: user.id }, data: { lastLoginAt: new Date(), failedLogins: 0 } });
   const csrf = await createSession(res, user.id, req);
   await prisma.auditLog.create({ data: { actorId: user.id, actorEmail: user.email, action: 'login', entity: 'session', detail: { totp: true }, ip: req.ip } });
@@ -83,7 +83,7 @@ ops.post('/me/2fa/disable', requireAuth(), wrap(async (req, res) => {
 /* ================================================================== orders */
 const orderView = (o: Awaited<ReturnType<typeof prisma.order.findFirst>> & { lines?: unknown[]; events?: unknown[] }) => o;
 
-ops.get('/orders/stream', requireAuth([...ROLES.orders]), (req, res) => { subscribe('admin', res); res.write('event: hello\ndata: {}\n\n'); });
+ops.get('/orders/stream', requireAuth([...ROLES.orders]), (req, res) => { if (subscribe('admin', res, req.ip ?? '', true)) res.write('event: hello\ndata: {}\n\n'); });
 
 ops.get('/orders', requireAuth([...ROLES.orders]), wrap(async (req, res) => {
   const q = parse(z.object({ status: z.string().max(200).optional(), type: z.enum(['pickup', 'delivery', 'table']).optional(), q: z.string().max(60).optional(), day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), limit: z.coerce.number().int().min(1).max(500).default(200) }), req.query);

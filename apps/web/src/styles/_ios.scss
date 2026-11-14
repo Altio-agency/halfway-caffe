@@ -1,0 +1,36 @@
+// iPhone and Safari layer. Loaded last on purpose: it only raises minimums and adds safe-area padding.
+
+// No 300 ms tap delay or double-tap zoom on controls, and no grey flash on tap.
+a, button, [role='button'], summary, label, input, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+// Panels that scroll must not pass the scroll on to the page behind them.
+.drawer, .mnav, .modal__panel, .bag__list { overscroll-behavior: contain; }
+
+// Safari zooms the page when a field under 16px gets focus.
+@media (max-width: 900px) { input, select, textarea { font-size: 16px; } }
+
+// 44 x 44 px touch targets (Apple HIG, WCAG 2.2 AAA target size) on phones and tablets.
+@media (pointer: coarse) {
+  .btn--xs, .btn--sm, .btn--round, .chip, .seg button, .slot, .check, .payopt, .lang a { min-height: 44px; }
+  .btn--round, .stepper button { min-width: 44px; }
+  .lang a { display: inline-flex; align-items: center; }
+  .bag__item .stepper { height: 44px; }
+  .bag__item .stepper button { width: 44px; }
+  .bag__x, .crumbs a, .ftr li a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+// Notch, Dynamic Island and the home indicator (needs viewport-fit=cover, set in the layout).
+@supports (padding: max(0px)) {
+  .container { width: min(var(--maxw), 100% - 2 * max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right))); }
+  .stickybag { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .consent { bottom: max(16px, env(safe-area-inset-bottom)); }
+  .mnav { padding-top: max(100px, calc(env(safe-area-inset-top) + 84px)); padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 24px)); }
+  .drawer { padding-bottom: env(safe-area-inset-bottom); padding-top: env(safe-area-inset-top); }
+  .modal { padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .modal__panel { max-height: calc(100dvh - max(32px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 16px)); }
+}
+
+// Keep the last section clear of the floating bag bar.
+@media (max-width: 720px) {
+  body:has(.stickybag[data-show='true']) { padding-bottom: calc(56px + 28px + env(safe-area-inset-bottom)); }
+}

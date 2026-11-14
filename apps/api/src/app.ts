@@ -10,7 +10,8 @@ import multer from 'multer';
 import { env } from './env.js';
 import { prisma } from './db.js';
 import { applySecurity, jsonOnly, limits } from './security.js';
-import { HttpError } from './lib/util.js';
+import { clearCache } from './lib/cache.js';
+import { HttpError, safeEqual } from './lib/util.js';
 import { pub } from './routes/public.js';
 import { ops } from './routes/admin-ops.js';
 import { content } from './routes/admin-content.js';
@@ -28,6 +29,8 @@ export function createApp() {
   app.use(cookieParser());
   app.use(express.json({ limit: '100kb' }));
   app.use(limits.global);
+  // Any write can change time-slot capacity (orders, cancellations, settings): drop the short-lived slots cache after it.
+  app.use('/api', (req, res, next) => { if (req.method !== 'GET') res.on('finish', clearCache); next(); });
 
   /* ---------- API */
   app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); res.set('X-Robots-Tag', 'noindex'); next(); });
@@ -36,7 +39,7 @@ export function createApp() {
   // Vercel Cron calls this daily with "Authorization: Bearer $CRON_SECRET" (set CRON_SECRET in the project).
   app.get('/api/cron/maintenance', async (req, res, next) => {
     try {
-      if (!process.env.CRON_SECRET || req.get('authorization') !== `Bearer ${process.env.CRON_SECRET}`) throw new HttpError(401, 'Unauthorized', 'unauthorized');
+      if (!process.env.CRON_SECRET || !safeEqual(req.get('authorization') ?? '', `Bearer ${process.env.CRON_SECRET}`)) throw new HttpError(401, 'Unauthorized', 'unauthorized');
       res.json({ ok: true, ...(await runMaintenance()) });
     } catch (e) { next(e); }
   });

@@ -27,7 +27,7 @@ const shop = {
     time: 'Heure de retrait', timeDel: 'Heure de livraison', code: 'Commande {code}', progress: 'Avancement', received: 'Reçue', preparing: 'En préparation', ready: 'Prête', out: 'En livraison',
     readyNow: 'Votre commande est prête. Venez la récupérer.', toPay: 'À payer', at: 'au comptoir', atDoor: 'au livreur', items: 'Votre commande',
     stamp: 'Cette commande ajoute un tampon à votre carte halfway. Vous le verrez au retrait.', help: 'Besoin d’aide ?', wa: 'Écrivez-nous sur WhatsApp', change: 'Modifier ou annuler', changeD: 'Vous pouvez annuler avant que la cuisine commence. Ensuite, écrivez-nous.',
-    cancel: 'Annuler la commande', cancelled: 'Commande annulée (démo).', demo: 'Démo : le statut avance tout seul toutes les quelques secondes. Sur le site réel, c’est le tableau de cuisine qui le pilote.', another: 'Passer une autre commande', none: 'Nous n’avons pas trouvé cette commande sur cet appareil.', hold: 'Nous gardons votre commande {n} minutes après l’heure de retrait.',
+    cancel: 'Annuler la commande', cancelled: 'Commande annulée.', another: 'Passer une autre commande', none: 'Nous n’avons pas trouvé cette commande sur cet appareil.', hold: 'Nous gardons votre commande {n} minutes après l’heure de retrait.',
   },
 };
 export default shop;

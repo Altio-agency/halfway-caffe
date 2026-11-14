@@ -1,4 +1,5 @@
 import { loc } from '@/lib/page';
+import { safeJson } from '@/lib/jsonld';
 import { locales, L, isLocale } from '@/i18n';
 import { PostView } from '@/components/detail/Details';
 import { posts, postById } from '@/data/content';
@@ -20,7 +21,7 @@ export default async function PostPage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <PostView slug={slug} />
-      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(ld) }} />}
     </>
   );
 }

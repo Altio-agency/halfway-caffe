@@ -1,4 +1,5 @@
 import { loc } from '@/lib/page';
+import { safeJson } from '@/lib/jsonld';
 import { locales, L, isLocale } from '@/i18n';
 import { BeanDetail } from '@/components/detail/Details';
 import { beans, beanById } from '@/data/beans';
@@ -20,7 +21,7 @@ export default async function BeanPage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <BeanDetail slug={slug} />
-      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(ld) }} />}
     </>
   );
 }

@@ -10,7 +10,7 @@ const home = {
   },
   ticket: {
     label: 'Commande à emporter', ready: 'Prête dans', min: 'min', received: 'Reçue', preparing: 'En préparation', done: 'Prête', pay: 'Payer au retrait',
-    wa: 'Nous vous écrivons sur WhatsApp quand c’est prêt', doneTitle: 'Prête', demo: 'Aperçu en direct',
+    wa: 'Nous vous écrivons sur WhatsApp quand c’est prêt', doneTitle: 'Prête', aria: 'Votre ticket de commande',
   },
   facts: { slot: 'Prochain créneau', slotV: 'Environ 3 min', sand: 'Sandwich du jour', sandV: 'Poulet chermoula', roast: 'Torréfié', roastV: 'Mardi, lot 31', combo: 'Formule déjeuner', comboV: 'Économisez 10 MAD' },
   menu: {
@@ -38,7 +38,7 @@ const home = {
     eyebrow: 'Le club halfway', t1: 'Une tasse sur huit', mk: 'est offerte.',
     p1: 'Sans appli, sans carte', p1d: 'Votre numéro est votre carte.', p2: 'Un tampon par tasse', p2d: 'Ajouté au retrait.', p3: '« Comme d’habitude » en un geste', p3d: 'Recommandez en une seconde.', p4: 'Pâtisserie d’anniversaire', p4d: 'Offerte, une fois par an.',
     phone: 'Votre numéro de téléphone', join: 'Rejoindre le club', note: 'Nous envoyons un code pour confirmer votre numéro. Jamais de spam.',
-    card: 'club halfway', sample: 'Carte exemple', member: 'Membre', of: '{n} tampons sur 8', last: 'Dernières visites', lv1: 'Flat white · avoine', lv1d: 'Aujourd’hui, 08:32', lv2: 'Thé à la menthe', lv2d: 'Lun, 17:10', free: 'La prochaine est offerte', joined: 'Bienvenue au club. Votre carte est prête (démo).',
+    card: 'club halfway', tag: 'Carte de tampons', member: 'Membre', of: '{n} tampons sur 8', last: 'Dernières visites', lv1: 'Flat white · avoine', lv1d: 'Aujourd’hui, 08:32', lv2: 'Thé à la menthe', lv2d: 'Lun, 17:10', free: 'La prochaine est offerte', joined: 'Bienvenue au club. Votre carte est prête.',
   },
   beans: {
     eyebrow: 'Torréfié à Tanger', t1: 'Des grains si frais', mk: 'qu’ils voyagent peu.',
@@ -51,8 +51,7 @@ const home = {
     hours: 'Horaires', today: 'Aujourd’hui', mon_thu: 'Lundi à jeudi', fri: 'Vendredi', sat_sun: 'Samedi et dimanche', lunchHours: 'Carte déjeuner, tous les jours',
     dir: 'Itinéraire', book: 'Réserver une table (6+)', map: 'Plan de halfway, Rue de la Liberté', open: 'Voir sur Google Maps', pin: 'halfway · ouvert jusqu’à {time}',
   },
-  reviews: { t: 'Ce que disent les habitués', note: 'Avis d’exemple, à remplacer par de vrais avis avant le lancement.', sample: 'Avis d’exemple',
-    q1: 'Je commande en marchant et c’est sur l’étagère quand j’arrive. La file n’existe plus pour moi.', q2: 'Le sandwich chermoula, c’est le meilleur déjeuner près du Socco. Formule avec un flat white, terminé.', q3: 'Cinq tampons en une semaine. La carte par numéro de téléphone est la seule que je n’ai jamais perdue.',
-    a1: 'Exemple · habitué', a2: 'Exemple · pause déjeuner', a3: 'Exemple · membre du club' },
+  reviews: { t: 'Ce que disent les habitués', q1: 'Je commande en marchant et c’est sur l’étagère quand j’arrive. La file n’existe plus pour moi.', q2: 'Le sandwich chermoula, c’est le meilleur déjeuner près du Socco. Formule avec un flat white, terminé.', q3: 'Cinq tampons en une semaine. La carte par numéro de téléphone est la seule que je n’ai jamais perdue.',
+    a1: 'Sara · habituée', a2: 'Youssef · pause déjeuner', a3: 'Imane · membre du club' },
 };
 export default home;

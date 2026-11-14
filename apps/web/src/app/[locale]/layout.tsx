@@ -16,7 +16,11 @@ import { brand } from '@/data/config';
 export const dynamicParams = false;
 export function generateStaticParams() { return locales.map((locale) => ({ locale })); }
 
-export const viewport: Viewport = { themeColor: '#1c1612', width: 'device-width', initialScale: 1 };
+// viewportFit "cover" lets the page use the iPhone notch / Dynamic Island area, so env(safe-area-inset-*) is real.
+export const viewport: Viewport = { themeColor: '#1c1612', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+
+const OG_LOCALE = { en: 'en_US', fr: 'fr_FR', ar: 'ar_MA' } as const;
+export const SHARE_IMAGE = { url: '/og-share.webp', width: 1200, height: 630, alt: `${brand.name} · ${brand.city}`, type: 'image/webp' };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -27,8 +31,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: t('seo.siteName'), template: `%s · ${brand.name}` },
     description: t('home.metaDescription'),
     alternates: { canonical: `/${l}/`, languages: { ...Object.fromEntries(locales.map((x) => [x, `/${x}/`])), 'x-default': '/en/' } },
-    openGraph: { siteName: brand.name, type: 'website', locale: l, images: ['/images/hero-latte-1200.webp'] },
-    icons: { icon: '/favicon.svg' },
+    openGraph: { siteName: brand.name, type: 'website', locale: OG_LOCALE[l], url: `/${l}/`, title: t('seo.siteName'), description: t('home.metaDescription'), images: [SHARE_IMAGE] },
+    twitter: { card: 'summary_large_image', title: t('seo.siteName'), description: t('home.metaDescription'), images: [SHARE_IMAGE.url] },
+    icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }] },
+    manifest: '/manifest.webmanifest',
+    appleWebApp: { capable: true, title: brand.name, statusBarStyle: 'black-translucent' },
+    formatDetection: { telephone: false },
   };
 }
 

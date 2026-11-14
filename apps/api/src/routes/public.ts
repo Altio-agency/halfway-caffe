@@ -1,4 +1,5 @@
 import { Router, type Request, type RequestHandler } from 'express';
+import { memo, clearCache } from '../lib/cache.js';
 import { z } from 'zod';
 import crypto from 'node:crypto';
 import { prisma } from '../db.js';
@@ -76,19 +77,19 @@ pub.get('/site', wrap(async (_req, res) => {
 }));
 
 /* ------------------------------------------------------------------ slots + orders */
-pub.get('/slots', wrap(async (req, res) => {
+pub.get('/slots', limits.read, wrap(async (req, res) => {
   const q = parse(z.object({ type: z.enum(['pickup', 'delivery', 'table']).default('pickup'), day: z.coerce.number().int().min(0).max(3).default(0) }), req.query);
-  res.set('Cache-Control', 'no-store').json(await listSlots(q.type, q.day));
+  res.set('Cache-Control', 'no-store').json(await memo(`slots:${q.type}:${q.day}`, 5_000, () => listSlots(q.type, q.day)));
 }));
 
-pub.post('/orders', limits.order, wrap(async (req, res) => { res.status(201).json(await createOrder(req.body)); }));
+pub.post('/orders', limits.order, wrap(async (req, res) => { const created = await createOrder(req.body); clearCache(); res.status(201).json(created); }));
 pub.get('/orders/:ref', limits.lookup, wrap(async (req, res) => { res.set('Cache-Control', 'no-store').json(await publicOrder(String(req.params.ref))); }));
 pub.post('/orders/:ref/cancel', limits.lookup, wrap(async (req, res) => { await customerCancel(String(req.params.ref)); res.json({ ok: true }); }));
 pub.get('/orders/:ref/stream', limits.lookup, wrap(async (req, res) => {
   const ref = String(req.params.ref);
   const o = await prisma.order.findUnique({ where: { ref }, select: { status: true } });
   if (!o) throw notFound('Order not found');
-  subscribe(`order:${ref}`, res);
+  if (!subscribe(`order:${ref}`, res, req.ip ?? '')) return;
   res.write(`event: status\ndata: ${JSON.stringify({ status: o.status })}\n\n`);
 }));
 

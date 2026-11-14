@@ -2,6 +2,8 @@ import type { LText } from '@/i18n';
 import { t3 } from './menu';
 
 // TEMPLATE TEXT. Placeholders are in [brackets]. This is not legal advice. The business owner must have every page reviewed for their country.
+// Fill the placeholders once in `legal.fields` (data/config.ts); every page below picks them up through fillLegal().
+import { legal } from './config';
 export interface LegalDoc { slug: string; title: LText; lead: LText; sections: Array<{ h: string; p: string[] }> }
 
 export const legalDocs: LegalDoc[] = [
@@ -22,7 +24,7 @@ export const legalDocs: LegalDoc[] = [
     lead: t3('The rules for using this website.', 'Les règles d’utilisation de ce site.', 'قواعد استخدام هذا الموقع.'),
     sections: [
       { h: 'Using the site', p: ['You may browse the site, place orders and book events for personal use. Please give accurate details and do not misuse the service, for example by placing fake orders.'] },
-      { h: 'Content', p: ['Text, design and the halfway name belong to [Legal entity name] unless stated. Demo photos are credited in the credits page and remain the property of their authors.'] },
+      { h: 'Content', p: ['Text, design and the halfway name belong to [Legal entity name] unless stated. Photographs are used under free licences and credited in the CREDITS file; they remain the property of their authors.'] },
       { h: 'Availability', p: ['We try to keep the site available but cannot promise it will never be interrupted. Menu items and stock can change during the day.'] },
       { h: 'Liability', p: ['We are not liable for losses that were not reasonably foreseeable, or for matters outside our control, to the extent the law allows. Nothing here limits rights you cannot waive.'] },
       { h: 'Governing law', p: ['[Moroccan law] applies. Disputes go to the courts of [Tangier], unless the law gives you another right.'] },
@@ -78,7 +80,7 @@ export const legalDocs: LegalDoc[] = [
       { h: 'Publisher', p: ['[Legal entity name], [legal form], share capital [amount], registered at [register] under [number]. Address: [address]. Email: [email]. Phone: [phone]. VAT / tax ID: [number].'] },
       { h: 'Publication director', p: ['[Name].'] },
       { h: 'Hosting', p: ['[Hosting provider name and address].'] },
-      { h: 'Credits', p: ['Design and development by Altio. Demo photographs come from free-licence libraries and are listed in CREDITS. This is a concept case study with a fictional brand.'] },
+      { h: 'Credits', p: ['Photographs come from free-licence libraries and are credited in the CREDITS file. Website design and development: [Agency name].'] },
     ],
   },
   {
@@ -88,3 +90,10 @@ export const legalDocs: LegalDoc[] = [
   },
 ];
 export const legalBySlug = (s: string) => legalDocs.find((d) => d.slug === s);
+
+/** Replace [bracket] placeholders with the values the owner set in data/config.ts (empty values keep the bracket). */
+export function fillLegal(text: string): string {
+  let out = text;
+  for (const [key, value] of Object.entries(legal.fields)) if (value) out = out.split(key).join(value);
+  return out;
+}

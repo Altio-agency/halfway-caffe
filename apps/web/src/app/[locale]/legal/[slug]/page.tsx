@@ -5,7 +5,8 @@ import { PageHead } from '@/components/PageHead';
 import { LocLink } from '@/components/LocLink';
 import { Icon } from '@/components/Icon';
 import { CookiePrefs, DataRequestForm } from '@/components/content/LegalForms';
-import { legalDocs, legalBySlug } from '@/data/legal';
+import { legalDocs, legalBySlug, fillLegal } from '@/data/legal';
+import { legal } from '@/data/config';
 
 export function generateStaticParams() { return locales.flatMap((locale) => legalDocs.map((d) => ({ locale, slug: d.slug }))); }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -25,10 +26,10 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
       <section className="section--tight" style={{ paddingBottom: 80 }}>
         <div className="container legalgrid">
           <article className="legal">
-            <p className="demo-note"><Icon name="warning" width={16} height={16} />{t('legal.banner')}</p>
-            <p className="muted" style={{ fontSize: 14 }}>{t('legal.updated')}</p>
+            {legal.showReviewNotice && <p className="notice-box"><Icon name="warning" width={16} height={16} />{t('legal.banner')}</p>}
+            <p className="muted" style={{ fontSize: 14 }}>{t('legal.updated', { date: legal.updated || '[date]' })}</p>
             {locale !== 'en' && d.sections.length > 0 && <p className="muted" style={{ fontSize: 14 }}>{t('legal.inEnglish')}</p>}
-            {d.sections.map((s) => (<section key={s.h} id={id(s.h)}><h2>{s.h}</h2>{s.p.map((x, i) => (<p key={i}>{x}</p>))}</section>))}
+            {d.sections.map((s) => (<section key={s.h} id={id(s.h)}><h2>{s.h}</h2>{s.p.map((x, i) => (<p key={i}>{fillLegal(x)}</p>))}</section>))}
             {slug === 'cookies' && <CookiePrefs />}
             {slug === 'choices' && <><CookiePrefs /><DataRequestForm /></>}
           </article>

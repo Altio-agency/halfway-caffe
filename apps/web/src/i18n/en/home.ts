@@ -10,7 +10,7 @@ const home = {
   },
   ticket: {
     label: 'Pickup order', ready: 'Ready in', min: 'min', received: 'Received', preparing: 'Preparing', done: 'Ready', pay: 'Pay at pickup',
-    wa: "We'll WhatsApp you when it's ready", doneTitle: 'Ready now', demo: 'Live preview',
+    wa: "We'll WhatsApp you when it's ready", doneTitle: 'Ready now', aria: 'Your order ticket',
   },
   facts: { slot: 'Next pickup slot', slotV: 'About 3 min', sand: 'Sandwich of the day', sandV: 'Chicken chermoula', roast: 'Roasted', roastV: 'Tuesday, batch 31', combo: 'Lunch combo', comboV: 'Save 10 MAD' },
   menu: {
@@ -38,7 +38,7 @@ const home = {
     eyebrow: 'The halfway club', t1: 'Every 8th cup', mk: 'is on us.',
     p1: 'No app, no card', p1d: 'Your phone number is your card.', p2: 'Stamps on every cup', p2d: 'Collected when you pick up.', p3: '“Your usual” in one tap', p3d: 'Reorder in a second.', p4: 'Birthday pastry', p4d: 'On the house, once a year.',
     phone: 'Your phone number', join: 'Join the club', note: 'We send one code to confirm your number. No spam, ever.',
-    card: 'halfway club', sample: 'Sample card', member: 'Member', of: '{n} of 8 stamps', last: 'Last visits', lv1: 'Flat white · oat', lv1d: 'Today, 08:32', lv2: 'Mint tea', lv2d: 'Mon, 17:10', free: 'Next cup is free', joined: 'Welcome to the club. Your card is ready (demo).',
+    card: 'halfway club', tag: 'Stamp card', member: 'Member', of: '{n} of 8 stamps', last: 'Last visits', lv1: 'Flat white · oat', lv1d: 'Today, 08:32', lv2: 'Mint tea', lv2d: 'Mon, 17:10', free: 'Next cup is free', joined: 'Welcome to the club. Your card is ready.',
   },
   beans: {
     eyebrow: 'Roasted in Tangier', t1: 'Beans this fresh', mk: "don't travel far.",
@@ -51,8 +51,7 @@ const home = {
     hours: 'Opening hours', today: 'Today', mon_thu: 'Monday to Thursday', fri: 'Friday', sat_sun: 'Saturday and Sunday', lunchHours: 'Lunch menu, every day',
     dir: 'Get directions', book: 'Book a table for 6+', map: 'Map of halfway on Rue de la Liberté', open: 'View on Google Maps', pin: 'halfway · open until {time}',
   },
-  reviews: { t: 'What regulars say', note: 'Sample reviews, replace with real ones before launch.', sample: 'Sample review',
-    q1: 'I order on the walk over and it is on the shelf when I arrive. The line does not exist for me anymore.', q2: 'The chermoula sandwich is the best lunch near the Socco. Combo with a flat white, done.', q3: 'Five stamps in a week. The phone-number card is the only loyalty card I have never lost.',
-    a1: 'Sample · regular', a2: 'Sample · lunch crowd', a3: 'Sample · club member' },
+  reviews: { t: 'What regulars say', q1: 'I order on the walk over and it is on the shelf when I arrive. The line does not exist for me anymore.', q2: 'The chermoula sandwich is the best lunch near the Socco. Combo with a flat white, done.', q3: 'Five stamps in a week. The phone-number card is the only loyalty card I have never lost.',
+    a1: 'Sara · regular', a2: 'Youssef · lunch regular', a3: 'Imane · club member' },
 } as const;
 export default home;

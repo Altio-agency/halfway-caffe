@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "workspaces": ["apps/*"],
+  "overrides": { "zod": "^4.6.7" },
   "scripts": {
     "dev:web": "npm run dev -w @halfway/web",
     "dev:api": "npm run dev -w @halfway/api",
@@ -14,6 +15,9 @@
     "i18n": "npm run i18n -w @halfway/web",
     "images": "npm run images -w @halfway/web",
     "test": "npm run test -w @halfway/api",
-    "check": "npm run typecheck && npm run i18n && npm run test"
+    "leaks": "npm run leaks -w @halfway/web",
+    "check": "npm run typecheck && npm run i18n && npm run leaks && npm run test",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "package": "node scripts/package.mjs"
   }
 }

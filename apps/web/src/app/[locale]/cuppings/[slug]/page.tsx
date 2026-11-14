@@ -1,4 +1,5 @@
 import { loc } from '@/lib/page';
+import { safeJson } from '@/lib/jsonld';
 import { locales, L, isLocale } from '@/i18n';
 import { CuppingDetail } from '@/components/detail/Details';
 import { cuppings, cuppingById } from '@/data/cuppings';
@@ -20,7 +21,7 @@ export default async function CuppingPage({ params }: { params: Promise<{ locale
   return (
     <>
       <CuppingDetail slug={slug} />
-      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(ld) }} />}
     </>
   );
 }

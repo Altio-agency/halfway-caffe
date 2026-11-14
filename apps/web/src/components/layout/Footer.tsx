@@ -1,3 +1,4 @@
+import { waLink } from '@/lib/whatsapp';
 import { getT, type Locale } from '@/i18n';
 import { LocLink } from '../LocLink';
 import { Icon, Mark, Star8 } from '../Icon';
@@ -18,7 +19,7 @@ export function Footer({ locale }: { locale: Locale }) {
       { href: '/legal/privacy', l: t('footer.privacy') }, { href: '/legal/terms', l: t('footer.terms') }, { href: '/legal/sale', l: t('footer.sale') }, { href: '/legal/cookies', l: t('footer.cookies') }, { href: '/legal/allergens', l: t('footer.allergens') }, { href: '/legal/accessibility', l: t('footer.a11y') }, { href: '/legal/notice', l: t('footer.legalNotice') }, { href: '/legal/choices', l: t('footer.choices') }] },
   ];
   return (
-    <footer className="ftr" aria-label="Footer">
+    <footer className="ftr" aria-label={t('footer.label')}>
       <div className="ftr__wrap">
         <div className="container">
           <div className="ftr__grid">
@@ -31,12 +32,12 @@ export function Footer({ locale }: { locale: Locale }) {
                 <a href="https://instagram.com" aria-label="Instagram" rel="noopener noreferrer"><Icon name="instagram" /></a>
                 <a href="https://facebook.com" aria-label="Facebook" rel="noopener noreferrer"><Icon name="facebook" /></a>
                 <a href="https://tiktok.com" aria-label="TikTok" rel="noopener noreferrer"><Icon name="tiktok" /></a>
-                <a href={`https://wa.me/${brand.whatsapp}`} aria-label="WhatsApp" rel="noopener noreferrer"><Icon name="whatsapp" /></a>
+                <a href={waLink(brand.whatsapp)} aria-label="WhatsApp" rel="noopener noreferrer"><Icon name="whatsapp" /></a>
               </div>
             </div>
             {cols.map((c) => (
               <div key={c.h}>
-                <h4>{c.h}</h4>
+                <h2 className="ftr__h">{c.h}</h2>
                 <ul>{c.links.map((l) => (<li key={l.href + l.l}><LocLink href={l.href}>{l.l}</LocLink></li>))}</ul>
                 {c.h === t('footer.visit') && (
                   <>
@@ -52,7 +53,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <Star8 className="ftr__star" />
         <div className="container">
           <div className="ftr__bar">
-            <div><span>{t('footer.rights')} {t('footer.concept')}</span></div>
+            <div><span>{t('footer.rights')}</span></div>
             <div>
               <span className="pillnote">{t('footer.payPickup')}</span>
               <span className="pillnote">{t('footer.payCod')}</span>

@@ -12,6 +12,8 @@ export const env = {
   isProd: process.env.NODE_ENV === 'production',
   isTest: process.env.NODE_ENV === 'test',
   port: Number(process.env.PORT ?? 4000),
+  // How many reverse proxies sit in front of the app (nginx = 1, Cloudflare + nginx = 2). Wrong values break rate limiting.
+  trustProxy: Number(process.env.TRUST_PROXY_HOPS ?? (process.env.NODE_ENV === 'production' ? 1 : 0)),
   siteOrigin: (process.env.SITE_ORIGIN ?? 'http://localhost:4000').replace(/\/$/, ''),
   corsOrigins: list(process.env.CORS_ORIGINS, ['http://localhost:3100']),
   // 'none' is needed when the site and the API are on different domains (e.g. two *.vercel.app projects); it requires HTTPS.

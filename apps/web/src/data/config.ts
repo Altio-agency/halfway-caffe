@@ -2,13 +2,25 @@
 export const brand = {
   name: 'halfway',
   city: 'Tangier',
+  street: '12 Rue de la Liberté',
+  postalCode: '90000',
   address: '12 Rue de la Liberté, Tangier 90000, Morocco',
-  phone: '+212 5 39 00 00 00',
-  whatsapp: '212600000000', // placeholder number, replace in admin
-  email: 'hello@halfway.example',
+  geo: { lat: 35.7726, lng: -5.8099 }, // replace with the real pin (right-click the place in Google Maps)
+  priceRange: 'MAD 15–90',
+  phone: process.env.NEXT_PUBLIC_PHONE ?? '+212 5 39 00 00 00',
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? '212600000000', // digits only, with country code. Placeholder until set
+  email: process.env.NEXT_PUBLIC_EMAIL ?? 'hello@halfway.example',
   timezone: 'Africa/Casablanca',
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://halfway.example').replace(/\/$/, ''),
   social: { instagram: '@halfway.tangier', facebook: 'halfwaytangier', tiktok: '@halfway.tangier' },
+  /** Public profile URLs built from the handles above. Empty handles are skipped. */
+  get socialUrls() {
+    const u: string[] = [];
+    if (this.social.instagram) u.push(`https://www.instagram.com/${this.social.instagram.replace(/^@/, '')}/`);
+    if (this.social.facebook) u.push(`https://www.facebook.com/${this.social.facebook.replace(/^@/, '')}`);
+    if (this.social.tiktok) u.push(`https://www.tiktok.com/@${this.social.tiktok.replace(/^@/, '')}`);
+    return u;
+  },
 };
 
 /** day index 0=Sunday ... 6=Saturday, hours in 24h "HH:MM" */
@@ -54,3 +66,31 @@ export function openStatus(date = new Date()) {
   const open = mins >= parseHM(o) && mins < parseHM(c);
   return { open, closeAt: c, openAt: o, day, mins };
 }
+
+/**
+ * Legal pages. Replace each value with the business's real details, then have the pages reviewed locally.
+ * Empty values keep the [bracketed] placeholder visible. Set showReviewNotice to false once a professional has reviewed them.
+ */
+export const legal = {
+  showReviewNotice: true,
+  updated: '',
+  fields: {
+    '[Legal entity name]': '',
+    '[legal form]': '',
+    '[registration number]': '',
+    '[register]': '',
+    '[amount]': '',
+    '[address]': '',
+    '[email]': '',
+    '[phone]': '',
+    '[privacy email]': '',
+    '[accessibility email]': '',
+    '[Name]': '',
+    '[Hosting provider name and address]': '',
+    '[Agency name]': '',
+  } as Record<string, string>,
+};
+
+/** Stamps needed for the free drink, and the stock level at which "N left" is shown on a menu item. */
+export const STAMPS_FOR_REWARD = 8;
+export const LOW_STOCK_AT = 6;

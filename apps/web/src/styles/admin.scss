@@ -10,7 +10,7 @@ body { background: #f3eee5; }
 .ad__brand small { font: 600 10px var(--font-mono); letter-spacing: 0.1em; color: var(--accent); border: 1px solid #4a3d30; border-radius: 6px; padding: 2px 6px; margin-inline-start: auto; }
 .ad__grp { font: 700 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #7d705f; padding: 14px 12px 4px; }
 .ad__nav a { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; font-weight: 600; font-size: 14px; color: #cdbfae; transition: background var(--t-fast), color var(--t-fast); }
-.ad__nav a:hover { background: #2a2119; color: #fff; }
+@media (hover: hover) { .ad__nav a:hover { background: #2a2119; color: #fff; } }
 .ad__nav a[aria-current='page'] { background: var(--accent); color: var(--ink); }
 .ad__nav a .ico { width: 18px; height: 18px; }
 .ad__nav .badge { margin-inline-start: auto; background: var(--bad); color: #fff; border-radius: 99px; font: 800 11px var(--font-body); padding: 1px 7px; }
@@ -54,7 +54,7 @@ body { background: #f3eee5; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tbl th { text-align: start; font: 700 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl td { padding: 11px 10px; border-bottom: 1px solid #f0e8d9; vertical-align: middle; }
-.tbl tr:hover td { background: #fbf8f1; }
+@media (hover: hover) { .tbl tr:hover td { background: #fbf8f1; } }
 .tbl tr.click { cursor: pointer; }
 .tbl .num { text-align: end; }
 .tbl-wrap { overflow-x: auto; }
@@ -122,7 +122,7 @@ html[dir='rtl'] .drawer-a { animation-name: slidein-rtl; }
 .kitchen-seg button[data-k='busy'][aria-pressed='true'] { background: var(--warn); }
 .stepper-s { display: inline-flex; align-items: center; gap: 4px; }
 .stepper-s button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; background: #fff; }
-.stepper-s button:hover { background: var(--soft); }
+@media (hover: hover) { .stepper-s button:hover { background: var(--soft); } }
 .stepper-s output { min-width: 34px; text-align: center; font: 800 15px var(--font-head); }
 @media print { .ad__side, .ad__top, .toolbar, .drawer-a header, .drawer-a footer { display: none !important; } .qrcard { break-inside: avoid; } body { background: #fff; } }
 .printonly { display: none; }

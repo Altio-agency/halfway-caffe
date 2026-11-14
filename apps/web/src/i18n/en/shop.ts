@@ -27,7 +27,7 @@ const shop = {
     time: 'Pickup time', timeDel: 'Delivery time', code: 'Order {code}', progress: 'Progress', received: 'Received', preparing: 'Preparing', ready: 'Ready', out: 'Out for delivery',
     readyNow: 'Your order is ready. Come and collect it.', toPay: 'To pay', at: 'at the counter', atDoor: 'to the courier', items: 'Your order',
     stamp: 'This order earns a stamp on your halfway card. You will see it when you collect.', help: 'Need something?', wa: 'Message us on WhatsApp', change: 'Change or cancel', changeD: 'You can cancel until the kitchen starts. After that, message us.',
-    cancel: 'Cancel order', cancelled: 'Order cancelled (demo).', demo: 'Demo: the status moves on its own every few seconds. In the live site the kitchen board controls it.', another: 'Place another order', none: 'We could not find that order on this device.', hold: 'We hold your order for {n} minutes after the pickup time.',
+    cancel: 'Cancel order', cancelled: 'Order cancelled.', another: 'Place another order', none: 'We could not find that order on this device.', hold: 'We hold your order for {n} minutes after the pickup time.',
   },
 } as const;
 export default shop;

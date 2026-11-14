@@ -7,10 +7,10 @@
 @media (max-width: 620px) { .mgrid { grid-template-columns: 1fr; } }
 
 .mcard { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; transition: transform var(--t-med) var(--ease), box-shadow var(--t-med), border-color var(--t-fast); }
-.mcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); border-color: transparent; }
+@media (hover: hover) { .mcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); border-color: transparent; } }
 .mcard__img { position: relative; aspect-ratio: 1.18; background: var(--soft); overflow: hidden; }
 .mcard__img .media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto !important; }
-.mcard:hover .mcard__img img { transform: scale(1.06); }
+@media (hover: hover) { .mcard:hover .mcard__img img { transform: scale(1.06); } }
 .mcard.is-out .mcard__img img { filter: grayscale(0.7) brightness(0.9); }
 .mcard__badges { position: absolute; top: 12px; inset-inline-start: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
 .mcard__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -24,7 +24,7 @@
 .mcard__act { display: flex; align-items: center; gap: 8px; }
 .mcard__add.is-flash { background: var(--ok); }
 .mcard__add .ico { transition: transform 0.4s var(--ease); }
-.mcard__add:hover .ico { transform: rotate(90deg); }
+@media (hover: hover) { .mcard__add:hover .ico { transform: rotate(90deg); } }
 
 /* ---------- option modal ---------- */
 .optmodal { display: grid; grid-template-columns: 0.85fr 1.15fr; max-width: 860px; }
@@ -39,7 +39,7 @@
 .phead__grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 48px; flex-wrap: wrap; }
 .crumbs { display: flex; gap: 8px; font: 600 12px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; flex-wrap: wrap; }
 html[dir='rtl'] .crumbs { letter-spacing: 0; font-family: var(--font-body); font-size: 13px; }
-.crumbs a:hover { color: var(--ink); text-decoration: underline; }
+@media (hover: hover) { .crumbs a:hover { color: var(--ink); text-decoration: underline; } }
 
 /* ---------- menu page layout (with sticky bag) ---------- */
 .shop { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 30px; align-items: start; }
@@ -62,12 +62,12 @@ html[dir='rtl'] .crumbs { letter-spacing: 0; font-family: var(--font-body); font
 .seg { display: flex; gap: 8px; flex-wrap: wrap; }
 .seg button { flex: 1; min-width: 130px; display: grid; gap: 2px; justify-items: start; text-align: start; padding: 14px 16px; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; transition: all var(--t-fast) var(--ease); }
 .seg button b { font: 700 15px var(--font-head); display: flex; align-items: center; gap: 8px; } .seg button span { font-size: 12.5px; color: var(--muted); }
-.seg button:hover { border-color: var(--ink); }
+@media (hover: hover) { .seg button:hover { border-color: var(--ink); } }
 .seg button[aria-pressed='true'] { border-color: var(--ink); background: var(--soft); box-shadow: 0 0 0 3px rgb(242 178 51 / 45%); }
 .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
 .slot { padding: 12px 6px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; font: 700 15px var(--font-head); text-align: center; display: grid; gap: 1px; transition: all var(--t-fast) var(--ease); }
 .slot small { font: 500 11px var(--font-body); color: var(--muted); }
-.slot:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-2px); }
+@media (hover: hover) { .slot:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-2px); } }
 .slot[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); animation: bump 0.3s var(--ease); }
 .slot[aria-pressed='true'] small { color: #d6c8b3; }
 .slot:disabled { opacity: 0.4; background: repeating-linear-gradient(135deg, #f7f2e9 0 6px, #fff 6px 12px); cursor: not-allowed; }

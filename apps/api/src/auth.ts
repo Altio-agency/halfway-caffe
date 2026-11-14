@@ -38,6 +38,16 @@ export function verifyTotp(secret: string, code: string, t = Date.now()) {
   if (!/^\d{6}$/.test(code)) return false;
   return [-1, 0, 1].some((w) => safeEqual(totpAt(secret, t + w * 30_000), code));
 }
+// A code that was just accepted cannot be used again inside its 90 s window (stops replay of a shoulder-surfed or phished code).
+const usedCodes = new Map<string, number>();
+export function verifyTotpOnce(userId: string, secret: string, code: string, t = Date.now()) {
+  for (const [k, at] of usedCodes) if (t - at > 120_000) usedCodes.delete(k);
+  const key = `${userId}:${code}`;
+  if (usedCodes.has(key)) return false;
+  if (!verifyTotp(secret, code, t)) return false;
+  usedCodes.set(key, t);
+  return true;
+}
 export const otpauthUrl = (email: string, secret: string) => `otpauth://totp/halfway:${encodeURIComponent(email)}?secret=${secret}&issuer=halfway&digits=6&period=30`;
 
 /* ------------------------------------------------------------------ login tickets (password OK, waiting for the 2FA code) */

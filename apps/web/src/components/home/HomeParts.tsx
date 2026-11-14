@@ -1,5 +1,6 @@
 'use client';
 
+import { STAMPS_FOR_REWARD } from '@/data/config';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n, useUI } from '../AppProviders';
 import { Icon, Star8 } from '../Icon';
@@ -29,7 +30,7 @@ export function LiveTicket() {
     { n: locale === 'fr' ? 'Poulet chermoula' : locale === 'ar' ? 'دجاج بالشرمولة' : 'Chicken chermoula', p: 52 },
   ];
   return (
-    <aside className="ticket" aria-label={t('home.ticket.demo')}>
+    <aside className="ticket" aria-label={t('home.ticket.aria')}>
       <div className="ticket__top">
         <span className="mono">{t('home.ticket.label')}</span>
         <span className="mono">{step === 2 ? t('home.ticket.doneTitle') : t('home.ticket.ready')}</span>
@@ -100,12 +101,12 @@ export function StampCard({ stamps = 5, name = 'Yasmine', phone = '•••• 
   }, [animate]);
   return (
     <div className="clubcard" ref={ref}>
-      <div className="clubcard__head"><span className="logo" style={{ fontSize: 18 }}><span className="logo__mark" style={{ width: 18, height: 18, boxShadow: 'inset 0 0 0 2px #fff', background: 'linear-gradient(90deg,#fff 50%,var(--accent) 50%)' }} />{t('home.club.card')}</span><span className="tag tag--dark">{t('home.club.sample')}</span></div>
+      <div className="clubcard__head"><span className="logo" style={{ fontSize: 18 }}><span className="logo__mark" style={{ width: 18, height: 18, boxShadow: 'inset 0 0 0 2px #fff', background: 'linear-gradient(90deg,#fff 50%,var(--accent) 50%)' }} />{t('home.club.card')}</span><span className="tag tag--dark">{t('home.club.tag')}</span></div>
       <div className="clubcard__m"><small>{t('home.club.member')}</small><b>{name} · <span className="mono">{phone}</span></b></div>
       <div className="stamps" aria-label={t('home.club.of', { n: stamps })}>
-        {Array.from({ length: 8 }).map((_, i) => (
-          <span key={i} className={`stamp ${i < stamps && on ? 'is-on' : ''} ${i === 7 ? 'is-gift' : ''}`} style={{ ['--i' as string]: i }}>
-            {i === 7 ? <Icon name="gift" width={18} height={18} /> : <Star8 />}
+        {Array.from({ length: STAMPS_FOR_REWARD }).map((_, i) => (
+          <span key={i} className={`stamp ${i < stamps && on ? 'is-on' : ''} ${i === STAMPS_FOR_REWARD - 1 ? 'is-gift' : ''}`} style={{ ['--i' as string]: i }}>
+            {i === STAMPS_FOR_REWARD - 1 ? <Icon name="gift" width={18} height={18} /> : <Star8 />}
           </span>
         ))}
       </div>

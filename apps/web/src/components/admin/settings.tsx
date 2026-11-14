@@ -124,7 +124,7 @@ export function LegalSettings() {
       <div className="panel"><h2>Queues and logs</h2>
         <p style={{ marginBottom: 12 }}>Data requests (export, delete, correct) and the cookie consent log live in the inbox.</p>
         <Link className="btn btn--sm btn--ink" href="/admin/inbox/">Open data requests<Icon name="arrow" className="ico--arrow" /></Link>
-        <div className="demo-note" style={{ marginTop: 16 }}><Icon name="warning" width={16} height={16} />The legal pages on the site are template text with [brackets]. Replace the placeholders and have them reviewed for your country before you rely on them.</div>
+        <div className="notice-box" style={{ marginTop: 16 }}><Icon name="warning" width={16} height={16} />The legal pages on the site are template text with [brackets]. Replace the placeholders and have them reviewed for your country before you rely on them.</div>
       </div>
     </div>
   );

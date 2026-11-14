@@ -1,5 +1,6 @@
 'use client';
 
+import { waLink } from '@/lib/whatsapp';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n, useUI } from '../AppProviders';
@@ -16,11 +17,6 @@ const cafeMinutes = (_tz: string) => cafeParts().mins;
 export const OFFLINE = { en: 'We could not reach the server. Please try again, or message us on WhatsApp.', fr: 'Impossible de joindre le serveur. Réessayez ou écrivez-nous sur WhatsApp.', ar: 'تعذر الاتصال بالخادم. حاول مرة أخرى أو راسلنا على واتساب.' } as const;
 
 /* ------------------------------------------------------------------ small helpers */
-export function DemoNote({ children }: { children?: React.ReactNode }) {
-  const { t } = useI18n();
-  return <p className="demo-note"><Icon name="info" width={16} height={16} />{children ?? t('ui.demo')}</p>;
-}
-
 export function KitchenBanner() {
   const { locale } = useI18n();
   const { site } = useLive();
@@ -100,7 +96,13 @@ export function LunchCutoff() {
   const { t } = useI18n();
   const { site } = useLive();
   const [closed, setClosed] = useState(false);
-  useEffect(() => { setClosed(cafeMinutes(site.business.timezone) >= parseHM(site.hours.lunch.cutoff)); }, [site]);
+  useEffect(() => {
+    const check = () => setClosed(cafeMinutes(site.business.timezone) >= parseHM(site.hours.lunch.cutoff));
+    check();
+    const id = window.setInterval(check, 30_000);
+    document.addEventListener('visibilitychange', check);
+    return () => { window.clearInterval(id); document.removeEventListener('visibilitychange', check); };
+  }, [site]);
   return closed
     ? <p className="nocard" style={{ background: '#fbe3cf', color: 'var(--warn)' }}><Icon name="clock" />{t('shop.lunch.closed')}</p>
     : <p className="nocard"><Icon name="clock" />{t('shop.lunch.cutoff', { time: site.hours.lunch.cutoff })}</p>;
@@ -249,8 +251,8 @@ export function Checkout() {
         <section className="co__box">
           <h2><span className="co__num">4</span>{t('shop.checkout.s4')}</h2>
           {mode !== 'delivery'
-            ? <label className="payopt"><input type="radio" name="pay" defaultChecked readOnly /><div><b>{t('shop.checkout.payPickup')}</b><span>{t('shop.checkout.payPickupD', { n: site.ordering.holdMinutes })}</span></div></label>
-            : <label className="payopt"><input type="radio" name="pay" defaultChecked readOnly /><div><b>{t('shop.checkout.payCod')}</b><span>{t('shop.checkout.payCodD')}</span></div></label>}
+            ? <label className="payopt"><input type="radio" name="pay" checked onChange={() => undefined} /><div><b>{t('shop.checkout.payPickup')}</b><span>{t('shop.checkout.payPickupD', { n: site.ordering.holdMinutes })}</span></div></label>
+            : <label className="payopt"><input type="radio" name="pay" checked onChange={() => undefined} /><div><b>{t('shop.checkout.payCod')}</b><span>{t('shop.checkout.payCodD')}</span></div></label>}
           <p className="nocard"><Icon name="lock" width={16} height={16} />{t('shop.checkout.noCard')}</p>
         </section>
       </div>
@@ -356,7 +358,7 @@ export function OrderStatus() {
         <div className="card">
           <h3 className="h3" style={{ fontSize: 20 }}>{t('shop.order.help')}</h3>
           <div style={{ display: 'grid', gap: 10, marginTop: 14 }}>
-            <a className="btn btn--ghost btn--sm" href={`https://wa.me/${site.business.whatsapp}?text=${encodeURIComponent(`Hi halfway, about order ${order.code}: `)}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />{t('shop.order.wa')}</a>
+            <a className="btn btn--ghost btn--sm" href={waLink(site.business.whatsapp, t('ui.waAbout', { code: order.code }))} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />{t('shop.order.wa')}</a>
             <button type="button" className="btn btn--ghost btn--sm" disabled={!['received', 'accepted'].includes(order.status)} onClick={async () => {
               try { await api.post(`/orders/${encodeURIComponent(ref)}/cancel`); toast(closedText.cancelled[locale]); load(ref); } catch (e) { toast(errText(e, OFFLINE[locale])); }
             }}>{t('shop.order.cancel')}</button>

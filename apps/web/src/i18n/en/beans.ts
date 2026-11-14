@@ -6,7 +6,7 @@ const beans = {
   plan: {
     eyebrow: 'Pickup plan', t: 'Fresh beans, held for you', d: 'Pick a coffee and a rhythm. We roast, bag and hold it. Collect it on your day and pay then. Pause or cancel by message, any time.',
     every: 'Every', w1: 'week', w2: '2 weeks', w4: 'month', collect: 'Collection day', cta: 'Start a pickup plan', note: 'No payment now. Your first bag is ready on the next collection day.',
-    done: 'Plan saved (demo). We will confirm by WhatsApp.', pick: 'Choose your coffee',
+    done: 'Plan saved. We will confirm by WhatsApp.', pick: 'Choose your coffee',
   },
   delivery: { t: 'Pickup and delivery', pick: 'Collect at the cafe', pickD: 'Free. Ready in 15 minutes at the bar.', del: 'Delivery in Tangier', delD: 'From {fee}. Cash on delivery. Not available outside our zones.', none: 'No shipping outside Tangier and no international orders for now.' },
   promise: { t: 'Our freshness promise', d: 'The roast date is printed on every bag. We never sell beans older than 21 days. If a bag disappoints, bring it back and we swap it.' },
@@ -24,7 +24,7 @@ const beans = {
     free: 'Pay on arrival', price: '{price} per person', detailBack: 'All events',
     book: 'Book your seats', date: 'Date', guestsL: 'Guests', name: 'Full name', phone: 'WhatsApp number', total: 'To pay on arrival', confirm: 'Reserve {n} seats', wl: 'Join the waiting list',
     what: 'What happens', good: 'Good to know', cancelT: 'Cancellation', cancelD: 'Free cancellation up to 48 hours before. Inside 48 hours your seat is held, and you can pass it to a friend.',
-    ok: 'Seats reserved (demo). We will confirm by WhatsApp.', okWl: 'You are on the waiting list (demo).', ics: 'Add to calendar',
+    ok: 'Seats reserved. We will confirm by WhatsApp.', okWl: 'You are on the waiting list.', ics: 'Add to calendar',
     errName: 'Enter your full name.', errPhone: 'Enter a valid Moroccan mobile number.', pay: 'Pay when you arrive. No card, ever.',
   },
 } as const;

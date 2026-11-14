@@ -1,14 +1,15 @@
-import type { Locale } from '@/i18n';
+import { getT, type Locale } from '@/i18n';
 import { LocLink } from './LocLink';
 
 /** Page heading: breadcrumb, eyebrow, headline with one highlighted word, optional lead and right-hand slot. */
-export function PageHead({ locale: _l, trail = [], eyebrow, title, mk, lead, children, tail }: {
+export function PageHead({ locale, trail = [], eyebrow, title, mk, lead, children, tail }: {
   locale: Locale; trail?: Array<{ href?: string; label: string }>; eyebrow?: string; title: string; mk?: string; lead?: string; children?: React.ReactNode; tail?: string;
 }) {
+  const t = getT(locale);
   return (
     <header className="phead">
       <div className="container">
-        <nav className="crumbs" aria-label="Breadcrumb">
+        <nav className="crumbs" aria-label={t('header.breadcrumb')}>
           <LocLink href="/">halfway</LocLink>
           {trail.map((c, i) => (<span key={i}>/ {c.href ? <LocLink href={c.href}>{c.label}</LocLink> : <span aria-current="page">{c.label}</span>}</span>))}
         </nav>

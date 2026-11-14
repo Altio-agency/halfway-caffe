@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { LOW_STOCK_AT } from '@/data/config';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDialog } from '@/lib/useDialog';
 import { useI18n, useUI } from '../AppProviders';
 import { Icon } from '../Icon';
 import { Media } from '../Media';
@@ -24,12 +26,8 @@ export function OptionModal({ item, onClose }: { item: MenuItem; onClose: () => 
   const [note, setNote] = useState('');
   const [qty, setQty] = useState(1);
 
-  useEffect(() => {
-    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', k); };
-  }, [onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialog(dialogRef, onClose);
 
   const unit = item.price + (sizes.find((s) => s.id === size)?.delta ?? 0) + (milks.find((m) => m.id === milk)?.delta ?? 0) + ex.reduce((n, id) => n + (extras.find((e) => e.id === id)?.delta ?? 0), 0);
 
@@ -53,7 +51,7 @@ export function OptionModal({ item, onClose }: { item: MenuItem; onClose: () => 
   );
 
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={L(item.name)}>
+    <div className="modal" ref={dialogRef} role="dialog" aria-modal="true" aria-label={L(item.name)}>
       <div className="scrim" onClick={onClose} />
       <div className="modal__panel optmodal">
         <button className="modal__x" onClick={onClose} aria-label={t('ui.close')}><Icon name="x" /></button>
@@ -100,7 +98,7 @@ export function MenuCard({ item, eager = false, delay = 0 }: { item: MenuItem; e
     setFlash(true); window.setTimeout(() => setFlash(false), 900);
     toast(t('home.menu.added', { name: L(item.name) }));
   };
-  const stockLow = item.stock !== undefined && item.stock <= 6 && !item.soldOut;
+  const stockLow = item.stock !== undefined && item.stock <= LOW_STOCK_AT && !item.soldOut;
 
   return (
     <article className={`mcard ${item.soldOut ? 'is-out' : ''}`} data-reveal style={{ ['--d' as string]: `${delay}ms` }}>

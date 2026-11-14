@@ -6,7 +6,7 @@ const beans = {
   plan: {
     eyebrow: 'Abonnement retrait', t: 'Des grains frais, gardés pour vous', d: 'Choisissez un café et un rythme. Nous torréfions, emballons et gardons. Récupérez le jour prévu et payez à ce moment. Pause ou arrêt par message, à tout moment.',
     every: 'Toutes les', w1: 'semaine', w2: '2 semaines', w4: 'mois', collect: 'Jour de retrait', cta: 'Démarrer un abonnement', note: 'Aucun paiement maintenant. Votre premier sachet est prêt au prochain jour de retrait.',
-    done: 'Abonnement enregistré (démo). Confirmation par WhatsApp.', pick: 'Choisissez votre café',
+    done: 'Abonnement enregistré. Confirmation par WhatsApp.', pick: 'Choisissez votre café',
   },
   delivery: { t: 'Retrait et livraison', pick: 'Retrait au café', pickD: 'Gratuit. Prêt en 15 minutes au bar.', del: 'Livraison à Tanger', delD: 'Dès {fee}. Paiement à la livraison. Indisponible hors de nos zones.', none: 'Pas d’expédition hors de Tanger ni de commandes internationales pour l’instant.' },
   promise: { t: 'Notre promesse de fraîcheur', d: 'La date de torréfaction est imprimée sur chaque sachet. Jamais de grains de plus de 21 jours. Si un sachet vous déçoit, rapportez-le et nous l’échangeons.' },
@@ -24,7 +24,7 @@ const beans = {
     free: 'Paiement sur place', price: '{price} par personne', detailBack: 'Tous les événements',
     book: 'Réservez vos places', date: 'Date', guestsL: 'Personnes', name: 'Nom complet', phone: 'Numéro WhatsApp', total: 'À payer sur place', confirm: 'Réserver {n} places', wl: 'Rejoindre la liste d’attente',
     what: 'Au programme', good: 'Bon à savoir', cancelT: 'Annulation', cancelD: 'Annulation gratuite jusqu’à 48 heures avant. Passé ce délai, votre place est gardée et vous pouvez la céder à un ami.',
-    ok: 'Places réservées (démo). Confirmation par WhatsApp.', okWl: 'Vous êtes sur la liste d’attente (démo).', ics: 'Ajouter au calendrier',
+    ok: 'Places réservées. Confirmation par WhatsApp.', okWl: 'Vous êtes sur la liste d’attente.', ics: 'Ajouter au calendrier',
     errName: 'Entrez votre nom complet.', errPhone: 'Entrez un numéro mobile marocain valide.', pay: 'Payez en arrivant. Jamais de carte.',
   },
 };

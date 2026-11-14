@@ -1,5 +1,6 @@
 'use client';
 
+import { waLink } from '@/lib/whatsapp';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n, useUI } from '../AppProviders';
 import { Icon } from '../Icon';
@@ -166,7 +167,7 @@ export function BookForm() {
         {done && <p className="nocard"><Icon name="check" />{t('content.book.ok').replace(' (demo)', '')}</p>}
         <p className="muted" style={{ fontSize: 13 }}>{t('content.book.big')}</p>
         <div className="card card--soft" style={{ padding: 14 }}><b>{t('content.book.policy')}</b><p style={{ fontSize: 13.5, marginTop: 4 }}>{t('content.book.policyD')}</p></div>
-        <a className="btn btn--ghost btn--sm" href={`https://wa.me/${site.business.whatsapp}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />WhatsApp</a>
+        <a className="btn btn--ghost btn--sm" href={waLink(site.business.whatsapp)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />WhatsApp</a>
       </aside>
     </form>
   );
@@ -190,7 +191,7 @@ export function ContactForm() {
       <h2 className="h3">{t('content.visit.form')}</h2>
       <div className="row row--2">
         <div className="field"><label htmlFor="c-n">{t('content.visit.name')}</label><input id="c-n" className="input" autoComplete="name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} aria-invalid={!!errs.name} />{errs.name && <p className="field-error">{errs.name}</p>}</div>
-        <div className="field"><label htmlFor="c-e">{t('content.visit.emailL')}</label><input id="c-e" type="email" className="input" autoComplete="email" placeholder="name@example.com" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} aria-invalid={!!errs.email} />{errs.email && <p className="field-error">{errs.email}</p>}</div>
+        <div className="field"><label htmlFor="c-e">{t('content.visit.emailL')}</label><input id="c-e" type="email" className="input" autoComplete="email" placeholder="name@email.com" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} aria-invalid={!!errs.email} />{errs.email && <p className="field-error">{errs.email}</p>}</div>
       </div>
       <div className="field"><label htmlFor="c-m">{t('content.visit.message')}</label><textarea id="c-m" className="textarea" value={v.msg} onChange={(e) => setV({ ...v, msg: e.target.value })} aria-invalid={!!errs.msg} />{errs.msg && <p className="field-error">{errs.msg}</p>}</div>
       <input tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, opacity: 0 }} value={v.hp} onChange={(e) => setV({ ...v, hp: e.target.value })} name="website" />
@@ -198,7 +199,7 @@ export function ContactForm() {
       {errs.agree && <p className="field-error">{errs.agree}</p>}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
         <button className="btn btn--accent" type="submit" disabled={done}>{t('content.visit.send')}</button>
-        <a className="btn btn--ghost btn--sm" href={`https://wa.me/${useLive().site.business.whatsapp}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />{t('content.visit.wa')}</a>
+        <a className="btn btn--ghost btn--sm" href={waLink(useLive().site.business.whatsapp)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />{t('content.visit.wa')}</a>
       </div>
       {errs.form && <p className="field-error" role="alert">{errs.form}</p>}
       {done && <p className="nocard"><Icon name="check" />{t('content.visit.ok').replace(/ \(demo[^)]*\)/, '')}</p>}
@@ -223,7 +224,7 @@ export function FaqList() {
         </div>
       </aside>
       <div>
-        {list.length === 0 ? (<div className="card"><p>{t('content.faq.none')}</p><a className="btn btn--ghost btn--sm" style={{ marginTop: 12 }} href={`https://wa.me/${site.business.whatsapp}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />WhatsApp</a></div>) : list.map((x) => (
+        {list.length === 0 ? (<div className="card"><p>{t('content.faq.none')}</p><a className="btn btn--ghost btn--sm" style={{ marginTop: 12 }} href={waLink(site.business.whatsapp)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />WhatsApp</a></div>) : list.map((x) => (
           <div key={x.i} className="acc" data-open={open === x.i}>
             <h2><button type="button" className="acc__q" aria-expanded={open === x.i} aria-controls={`faq-${x.i}`} onClick={() => setOpen(open === x.i ? null : x.i)}>{L(x.q)}<Icon name="plus" /></button></h2>
             <div className="acc__a" id={`faq-${x.i}`} role="region"><div><p>{L(x.a)}</p></div></div>

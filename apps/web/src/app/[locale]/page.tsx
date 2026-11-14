@@ -1,10 +1,13 @@
 import { notFound } from 'next/navigation';
+import { waLink } from '@/lib/whatsapp';
+import { safeJson } from '@/lib/jsonld';
 import { getT, isLocale } from '@/i18n';
 import { Media } from '@/components/Media';
 import { Icon } from '@/components/Icon';
 import { LocLink } from '@/components/LocLink';
 import { MenuBrowser } from '@/components/menu/Menu';
 import { ClubCardSection } from '@/components/home/ClubCardSection';
+import { TodayEyebrow } from '@/components/home/TodayEyebrow';
 import { LiveTicket, LunchRows, ComboButton, HoursList, MapCard, FactsStrip, HeroChip } from '@/components/home/HomeParts';
 import { lunch, brand, hours as openHours } from '@/data/config';
 import { beans } from '@/data/beans';
@@ -15,7 +18,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getT(locale);
-  const day = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-MA-u-nu-latn' : locale, { weekday: 'long', timeZone: brand.timezone }).format(new Date());
   const guji = beans[0];
   const left = guji.shelfDays - guji.roastDaysAgo;
   const ldr = locale === 'ar' ? 'rtl' : 'ltr';
@@ -23,14 +25,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const ld = {
     '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: brand.name, url: `${brand.siteUrl}/${locale}/`, image: `${brand.siteUrl}/images/hero-latte-1200.webp`, telephone: brand.phone, email: brand.email,
-    servesCuisine: ['Coffee', 'Sandwiches', 'Pastry'], priceRange: '$$', menu: `${brand.siteUrl}/${locale}/menu/`, acceptsReservations: `${brand.siteUrl}/${locale}/book/`,
-    address: { '@type': 'PostalAddress', streetAddress: '12 Rue de la Liberté', addressLocality: 'Tangier', postalCode: '90000', addressCountry: 'MA' },
+    servesCuisine: ['Coffee', 'Sandwiches', 'Pastry'], priceRange: brand.priceRange, menu: `${brand.siteUrl}/${locale}/menu/`, acceptsReservations: `${brand.siteUrl}/${locale}/book/`,
+    address: { '@type': 'PostalAddress', streetAddress: brand.street, addressLocality: brand.city, postalCode: brand.postalCode, addressCountry: 'MA' },
+    geo: { '@type': 'GeoCoordinates', latitude: brand.geo.lat, longitude: brand.geo.lng },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brand.address)}`,
     openingHoursSpecification: Object.entries(openHours).map(([d, [o, c]]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dayNames[Number(d)], opens: o, closes: c })),
-    sameAs: ['https://instagram.com', 'https://facebook.com'],
+    ...(brand.socialUrls.length ? { sameAs: brand.socialUrls } : {}),
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(ld) }} />
       <link rel="preload" as="image" type="image/webp" href="/images/hero-latte-800.webp" imageSrcSet="/images/hero-latte-480.webp 480w, /images/hero-latte-800.webp 800w, /images/hero-latte-1200.webp 1200w" imageSizes="(max-width: 900px) 100vw, 640px" fetchPriority="high" />
       {/* ============ HERO ============ */}
       <section className="hero">
@@ -66,7 +70,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="container">
           <header className="sechead">
             <div data-reveal>
-              <p className="eyebrow">{t('home.menu.eyebrow', { day })}</p>
+              <TodayEyebrow />
               <h2 className="h2" style={{ marginTop: 14 }}>{t('home.menu.title')} <span className="mk">{t('home.menu.mk')}</span></h2>
             </div>
             <p className="muted sechead__note" data-reveal style={{ ['--d' as string]: '100ms' }}>{t('home.menu.note')}</p>
@@ -116,7 +120,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <h3>{t(`home.ways.${k}.t`)}</h3>
                 <p>{t(`home.ways.${k}.d`)}</p>
                 {k === 'wa'
-                  ? <a className="btn btn--ghost btn--sm" href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent('Hello halfway! I would like to order: ')}`} target="_blank" rel="noopener noreferrer">{t(`home.ways.${k}.cta`)}<Icon name="arrow" className="ico--arrow" /></a>
+                  ? <a className="btn btn--ghost btn--sm" href={waLink(brand.whatsapp, t('ui.waOrder'))} target="_blank" rel="noopener noreferrer">{t(`home.ways.${k}.cta`)}<Icon name="arrow" className="ico--arrow" /></a>
                   : <LocLink href={href} className={`btn btn--sm ${tone ? 'btn--accent' : 'btn--ghost'}`}>{t(`home.ways.${k}.cta`)}<Icon name="arrow" className="ico--arrow" /></LocLink>}
               </article>
             ))}
@@ -178,7 +182,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="container">
           <header className="sechead">
             <h2 className="h2" data-reveal>{t('home.reviews.t')}</h2>
-            <p className="muted sechead__note">{t('home.reviews.note')}</p>
           </header>
           <div className="quotes">
             {(['1', '2', '3'] as const).map((n, i) => (

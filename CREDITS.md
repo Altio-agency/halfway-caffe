@@ -39,3 +39,6 @@ Originals are kept out of the repo (`assets-src/`) and converted to responsive W
 | `wrap` | Halved wrap sandwich on a wooden board | https://www.pexels.com/photo/6605340/ |
 
 When adding a photo: pick a high-quality free-licence original (2400 px or more on the long edge), add it to `scripts/photos.json`, run `npm run images`, and add the source here (run `node scripts/credits.mjs` to regenerate this table).
+
+## Icons and share image
+`apps/web/public/apple-touch-icon.png`, `icon-192.png` and `icon-512.png` are generated from `favicon.svg` by `npm run icons -w @halfway/web`. They are the only PNG files, because iOS and Android home-screen icons must be PNG. `og-share.webp` is cropped from the `interior-cafe` photo above.

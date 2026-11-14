@@ -6,21 +6,21 @@
   transition: transform var(--t-fast) var(--ease), background var(--t-fast), box-shadow var(--t-med) var(--ease), border-color var(--t-fast), color var(--t-fast);
   position: relative; user-select: none;
 }
-.btn:hover { transform: translateY(-2px); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
 .btn:active { transform: translateY(0) scale(0.98); }
 .btn .ico { transition: transform var(--t-med) var(--ease); }
-.btn:hover .ico--arrow { transform: translateX(4px); }
-html[dir='rtl'] .btn:hover .ico--arrow { transform: translateX(-4px); }
+@media (hover: hover) { .btn:hover .ico--arrow { transform: translateX(4px); } }
+@media (hover: hover) { html[dir='rtl'] .btn:hover .ico--arrow { transform: translateX(-4px); } }
 html[dir='rtl'] .ico--arrow, html[dir='rtl'] .ico--flip { transform: scaleX(-1); }
-html[dir='rtl'] .btn:hover .ico--arrow { transform: scaleX(-1) translateX(4px); }
+@media (hover: hover) { html[dir='rtl'] .btn:hover .ico--arrow { transform: scaleX(-1) translateX(4px); } }
 .btn--accent { background: var(--accent); color: var(--ink); box-shadow: 0 6px 0 -2px var(--accent-deep), 0 10px 24px rgb(242 178 51 / 30%); }
-.btn--accent:hover { box-shadow: 0 8px 0 -2px var(--accent-deep), 0 16px 30px rgb(242 178 51 / 38%); background: #f6bb45; }
+@media (hover: hover) { .btn--accent:hover { box-shadow: 0 8px 0 -2px var(--accent-deep), 0 16px 30px rgb(242 178 51 / 38%); background: #f6bb45; } }
 .btn--ink { background: var(--ink); color: #fff; }
-.btn--ink:hover { background: #000; box-shadow: var(--shadow-m); }
+@media (hover: hover) { .btn--ink:hover { background: #000; box-shadow: var(--shadow-m); } }
 .btn--ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
-.btn--ghost:hover { background: var(--ink); color: #fff; }
+@media (hover: hover) { .btn--ghost:hover { background: var(--ink); color: #fff; } }
 .dark .btn--ghost { border-color: #6a5d4d; color: #f1e8da; }
-.dark .btn--ghost:hover { background: #f1e8da; color: var(--ink); }
+@media (hover: hover) { .dark .btn--ghost:hover { background: #f1e8da; color: var(--ink); } }
 .btn--white { background: #fff; color: var(--ink); }
 .btn--sm { --h: 40px; padding: 0 18px; font-size: 14px; }
 .btn--xs { --h: 34px; padding: 0 14px; font-size: 13px; }
@@ -36,7 +36,7 @@ html[dir='rtl'] .btn:hover .ico--arrow { transform: scaleX(-1) translateX(4px); 
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 var(--font-body);
   background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); transition: all var(--t-fast) var(--ease); white-space: nowrap;
 }
-.chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+@media (hover: hover) { .chip:hover { border-color: var(--ink); transform: translateY(-1px); } }
 .chip[aria-pressed='true'], .chip[aria-selected='true'], .chip.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
 .chip small { font: 600 12px var(--font-mono); opacity: 0.6; }
 .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 700 12px/1.2 var(--font-body); background: var(--soft); color: #6b4a07; }
@@ -63,7 +63,7 @@ html[dir='rtl'] .btn:hover .ico--arrow { transform: scaleX(-1) translateX(4px); 
   transition: border-color var(--t-fast), box-shadow var(--t-fast); appearance: none;
 }
 .textarea { min-height: 110px; resize: vertical; }
-.input:hover, .select:hover, .textarea:hover { border-color: #cdbf9f; }
+@media (hover: hover) { .input:hover, .select:hover, .textarea:hover { border-color: #cdbf9f; } }
 .input:focus, .select:focus, .textarea:focus { outline: 0; border-color: var(--ink); box-shadow: 0 0 0 4px rgb(242 178 51 / 40%); }
 .input[aria-invalid='true'], .textarea[aria-invalid='true'] { border-color: var(--bad); }
 .field-error { color: var(--bad); font-size: 13px; font-weight: 600; min-height: 0; }
@@ -87,7 +87,7 @@ html[dir='rtl'] [aria-checked='true'] > .toggle::after, html[dir='rtl'] .toggle.
 /* ---------- stepper ---------- */
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; height: 40px; overflow: hidden; }
 .stepper button { width: 38px; height: 100%; display: grid; place-items: center; transition: background var(--t-fast); }
-.stepper button:hover { background: var(--soft); }
+@media (hover: hover) { .stepper button:hover { background: var(--soft); } }
 .stepper output { min-width: 28px; text-align: center; font: 800 15px var(--font-head); }
 .bump { animation: bump 0.35s var(--ease); }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
@@ -116,7 +116,7 @@ html[dir='rtl'] [aria-checked='true'] > .toggle::after, html[dir='rtl'] .toggle.
 @keyframes slide { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* ---------- modal & drawer ---------- */
-.scrim { position: fixed; inset: 0; background: rgb(28 22 18 / 55%); backdrop-filter: blur(3px); z-index: 90; animation: fade 0.25s var(--ease); }
+.scrim { position: fixed; inset: 0; background: rgb(28 22 18 / 55%); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 90; animation: fade 0.25s var(--ease); }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .modal { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; }
 .modal > .scrim { z-index: 1; }
@@ -141,5 +141,5 @@ html[dir='rtl'] .drawer { animation-name: slidein-rtl; }
 .arch { border-radius: 999px 999px var(--radius-l) var(--radius-l); }
 
 /* ---------- demo ribbon ---------- */
-.demo-note { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #6b4a07; background: var(--soft); border: 1px dashed #d9b45a; border-radius: var(--radius-m); padding: 10px 14px; }
-.demo-note .ico { margin-top: 2px; flex: none; }
+.notice-box { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #6b4a07; background: var(--soft); border: 1px dashed #d9b45a; border-radius: var(--radius-m); padding: 10px 14px; }
+.notice-box .ico { margin-top: 2px; flex: none; }

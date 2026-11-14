@@ -12,6 +12,7 @@ import { useLive } from '../DataProvider';
 import { bag, useBag } from '@/lib/store';
 import { getConsent, setConsent, logConsent } from '@/lib/consent';
 import { cafeParts } from '@/lib/format';
+import { useDialog } from '@/lib/useDialog';
 
 /** Replace the locale segment of the current path, keeping the rest. */
 function switchPath(path: string, to: Locale) {
@@ -70,6 +71,8 @@ export function Header() {
   const path = usePathname() || '';
   const [scrolled, setScrolled] = useState(false);
   const [bumpKey, setBumpKey] = useState(0);
+  const mnavRef = useRef<HTMLDivElement>(null);
+  useDialog(mnavRef, () => setNavOpen(false), navOpen, false);
   const prev = useRef(0);
 
   useEffect(() => {
@@ -87,7 +90,7 @@ export function Header() {
       <header className="hdr" data-scrolled={scrolled}>
         <div className="container">
           <LocLink href="/" className="logo" aria-label={`${brand.name} home`}><Mark />{brand.name}</LocLink>
-          <nav className="nav" aria-label="Main">
+          <nav className="nav" aria-label={t('header.mainNav')}>
             {nav.map((n) => (<LocLink key={n.href} href={n.href} aria-current={current(n.href)}>{t(n.key)}</LocLink>))}
           </nav>
           <div className="hdr__r">
@@ -103,7 +106,7 @@ export function Header() {
         </div>
       </header>
       {navOpen && (
-        <div className="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="mnav" ref={mnavRef} role="dialog" aria-modal="true" aria-label={t('header.menuTitle')}>
           {[...nav, { href: '/story', key: 'nav.story' }, { href: '/journal', key: 'nav.journal' }, { href: '/faq', key: 'nav.faq' }].map((n) => (
             <LocLink key={n.href} href={n.href} aria-current={current(n.href)}>{t(n.key)}<Icon name="arrow" className="ico--arrow" /></LocLink>
           ))}
@@ -131,11 +134,13 @@ export function BagDrawer() {
   const { t, L, money, locale } = useI18n();
   const { bagOpen, closeBag } = useUI();
   const { lines, count, total } = useBag();
+  const drawerRef = useRef<HTMLElement>(null);
+  useDialog(drawerRef, closeBag, bagOpen);
   if (!bagOpen) return null;
   return (
     <>
       <div className="scrim" onClick={closeBag} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={t('bag.title')}>
+      <aside className="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-label={t('bag.title')}>
         <div className="bag__head">
           <h2>{t('bag.title')}</h2>
           <button type="button" className="btn btn--round btn--ghost" onClick={closeBag} aria-label={t('bag.close')}><Icon name="x" /></button>

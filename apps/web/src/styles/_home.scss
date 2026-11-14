@@ -57,7 +57,7 @@ html[dir='rtl'] .fact small { letter-spacing: 0; font-size: 12.5px; font-family:
 .lunchsec__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .lrows { margin-top: 32px; display: grid; }
 .lrow { display: grid; grid-template-columns: 36px 1fr auto auto auto; gap: 14px; align-items: center; padding: 18px 0; border-top: 1px solid #3a2f25; transition: background var(--t-fast), padding var(--t-med) var(--ease); }
-.lrow:hover { background: rgb(255 255 255 / 3%); padding-inline: 10px; }
+@media (hover: hover) { .lrow:hover { background: rgb(255 255 255 / 3%); padding-inline: 10px; } }
 .lrow__n { color: var(--accent); font-size: 13px; }
 .lrow h3 { font: 700 18px var(--font-head); letter-spacing: -0.02em; }
 .lrow p { font-size: 13.5px; color: #a89b89; margin-top: 2px; max-width: 46ch; }
@@ -68,7 +68,7 @@ html[dir='rtl'] .fact small { letter-spacing: 0; font-size: 12.5px; font-family:
 .combo b { display: block; font: 800 17px var(--font-head); letter-spacing: -0.02em; }
 .combo span { font-size: 13.5px; }
 .combo .btn--accent { background: var(--ink); color: #fff; box-shadow: none; }
-.combo .btn--accent:hover { background: #000; }
+@media (hover: hover) { .combo .btn--accent:hover { background: #000; } }
 .lunchsec__visual { position: relative; padding-top: 20px; }
 .lunchsec__arch { overflow: hidden; aspect-ratio: 0.8; box-shadow: var(--shadow-l); }
 .lunchsec__arch .media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto !important; }
@@ -87,10 +87,10 @@ html[dir='rtl'] .fact small { letter-spacing: 0; font-size: 12.5px; font-family:
 /* ---------- three ways ---------- */
 .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .way { position: relative; display: grid; gap: 14px; align-content: start; padding: clamp(24px, 2.6vw, 34px); border-radius: 28px; background: #fff; border: 1px solid var(--line); min-height: 280px; transition: transform var(--t-med) var(--ease), box-shadow var(--t-med); }
-.way:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); }
+@media (hover: hover) { .way:hover { transform: translateY(-6px); box-shadow: var(--shadow-m); } }
 .way--dark { background: var(--ink); color: #f1e8da; border-color: var(--ink); }
 .way__ico { width: 56px; height: 56px; border-radius: 18px; background: var(--soft); display: grid; place-items: center; color: var(--ink); transition: transform var(--t-med) var(--ease); }
-.way:hover .way__ico { transform: rotate(-8deg) scale(1.08); }
+@media (hover: hover) { .way:hover .way__ico { transform: rotate(-8deg) scale(1.08); } }
 .way--dark .way__ico { background: #2e251c; color: var(--accent); }
 .way__badge { position: absolute; top: 24px; inset-inline-end: 24px; }
 .way h3 { font-size: clamp(26px, 2.6vw, 34px); margin-top: 24px; }
@@ -113,7 +113,7 @@ html[dir='rtl'] .fact small { letter-spacing: 0; font-size: 12.5px; font-family:
 .clubjoin__note { font-size: 13px; color: #5a4310; margin-top: 6px; }
 .clubsec .field-error { margin-top: 6px; }
 .clubcard { background: var(--ink); color: #f1e8da; border-radius: 30px; padding: 26px; box-shadow: var(--shadow-l); transform: rotate(2deg); transition: transform 0.6s var(--ease); }
-.clubcard:hover { transform: rotate(0) scale(1.02); }
+@media (hover: hover) { .clubcard:hover { transform: rotate(0) scale(1.02); } }
 html[dir='rtl'] .clubcard { transform: rotate(-2deg); }
 .clubcard__head { display: flex; justify-content: space-between; align-items: center; }
 .clubcard__m { margin-top: 22px; display: grid; gap: 2px; } .clubcard__m small { color: #a89b89; } .clubcard__m b { font: 800 20px var(--font-head); }

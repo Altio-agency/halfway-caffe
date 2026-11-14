@@ -7,7 +7,7 @@ import { HttpError } from './lib/util.js';
 
 export function applySecurity(app: Express) {
   app.disable('x-powered-by');
-  app.set('trust proxy', env.isProd ? 1 : false);
+  app.set('trust proxy', env.trustProxy > 0 ? env.trustProxy : false);
   app.use(helmet({
     contentSecurityPolicy: {
       useDefaults: false,
@@ -47,6 +47,7 @@ export const limits = {
   login: limiter(15, 20, 'Too many sign-in attempts. Try again later.'),
   form: limiter(60, 12, 'Too many messages. Please try again later.'),
   lookup: limiter(1, 12, 'Too many lookups. Please slow down.'),
+  read: limiter(1, 120, 'Too many requests. Please slow down.'),
   admin: limiter(1, 600, 'Too many requests.'),
 };
 

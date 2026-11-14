@@ -6,6 +6,7 @@ body {
   margin: 0; background: var(--page); color: var(--ink);
   font: 400 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip; // clip does not create a scroll container, so sticky elements keep working in Safari
 }
 img, svg, picture { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
