@@ -9,6 +9,7 @@ const common = {
     newsletter: 'بريدك الإلكتروني', newsletterBtn: 'انضم للقائمة', newsletterNote: 'رسالة واحدة في الأسبوع على الأكثر: الدفعة الجديدة وما يحدث في البار.',
     visit: 'زورونا', explore: 'اكتشف', company: 'الشركة', legal: 'قانوني',
     hours: 'الاثنين إلى الخميس 07:30 إلى 22:00', hours2: 'الجمعة إلى الأحد حتى 23:00', nextRoast: 'التحميص القادم', nextRoastValue: 'الثلاثاء 07:00، الدفعة 32',
+    demoCredit: 'موقع تجريبي من إنجاز',
     rights: '© 2026 halfway.', payPickup: 'الدفع عند الاستلام', payCod: 'الدفع عند التسليم',
     ourStory: 'قصتنا', journal: 'المدونة', jobs: 'وظائف', press: 'الصحافة', wholesale: 'البيع بالجملة', faq: 'الأسئلة الشائعة', contact: 'زورونا وتواصل', cuppings: 'جلسات التذوق', giftCards: 'بطاقات الهدايا', club: 'نادي halfway',
     privacy: 'سياسة الخصوصية', terms: 'شروط الاستخدام', sale: 'شروط البيع', cookies: 'سياسة ملفات تعريف الارتباط', allergens: 'مسببات الحساسية وسلامة الغذاء', a11y: 'سهولة الوصول', legalNotice: 'إشعار قانوني', choices: 'خيارات الخصوصية',

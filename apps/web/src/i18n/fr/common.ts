@@ -9,6 +9,7 @@ const common = {
     newsletter: 'Votre adresse e-mail', newsletterBtn: 'Rejoindre la liste', newsletterNote: 'Un e-mail par semaine au plus : le nouveau lot et ce qui se passe au bar.',
     visit: 'Venir', explore: 'Explorer', company: 'Société', legal: 'Mentions',
     hours: 'Lun à jeu 07h30 à 22h00', hours2: 'Ven à dim jusqu’à 23h00', nextRoast: 'Prochaine torréfaction', nextRoastValue: 'Mar 07h00, lot 32',
+    demoCredit: 'Site de démonstration réalisé par',
     rights: '© 2026 halfway.', payPickup: 'Payer au retrait', payCod: 'Paiement à la livraison',
     ourStory: 'Notre histoire', journal: 'Journal', jobs: 'Emplois', press: 'Presse', wholesale: 'Vente en gros', faq: 'FAQ', contact: 'Venir et contact', cuppings: 'Dégustations', giftCards: 'Cartes cadeaux', club: 'Le club halfway',
     privacy: 'Politique de confidentialité', terms: "Conditions d'utilisation", sale: 'Conditions de vente', cookies: 'Politique de cookies', allergens: 'Allergènes et sécurité alimentaire', a11y: 'Accessibilité', legalNotice: 'Mentions légales', choices: 'Vos choix de confidentialité',

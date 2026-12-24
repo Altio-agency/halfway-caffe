@@ -19,6 +19,7 @@ function scan(file, text, label) {
   const lines = text.split('\n');
   lines.forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // comments are not shown to customers
+    if (/\bdemoCredit:/.test(line)) return; // the agency credit in the footer is intentional
     for (const re of BANNED) { const m = line.match(re); if (m) problems.push(`${label}:${i + 1}  "${m[0]}"`); }
   });
 }
@@ -35,7 +36,7 @@ const out = path.join(web, 'out');
 if (fs.existsSync(out)) {
   walk(out, (p) => {
     if (!p.endsWith('.html') || p.includes(`${path.sep}admin${path.sep}`)) return;
-    const html = fs.readFileSync(p, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/\splaceholder=/g, ' ');
+    const html = fs.readFileSync(p, 'utf8').replace(/<p class="ftr__credit">[\s\S]*?<\/p>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/\splaceholder=/g, ' ');
     scan(p, html.replace(/></g, '>\n<'), path.relative(web, p));
   });
 }

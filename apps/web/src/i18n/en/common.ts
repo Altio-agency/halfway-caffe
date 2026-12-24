@@ -12,6 +12,7 @@ const common = {
     newsletterNote: 'One email a week at most: the new batch and what is on at the bar.',
     visit: 'Visit', explore: 'Explore', company: 'Company', legal: 'Legal',
     hours: 'Mon to Thu 07:30 to 22:00', hours2: 'Fri to Sun until 23:00', nextRoast: 'Next roast', nextRoastValue: 'Tue 07:00, batch 32',
+    demoCredit: 'Demo site made by',
     rights: '© 2026 halfway.', payPickup: 'Pay at pickup', payCod: 'Cash on delivery',
     ourStory: 'Our story', journal: 'Journal', jobs: 'Jobs', press: 'Press', wholesale: 'Wholesale', faq: 'FAQ', contact: 'Visit and contact', cuppings: 'Cuppings', giftCards: 'Gift cards', club: 'The halfway club',
     privacy: 'Privacy policy', terms: 'Terms of use', sale: 'Terms of sale', cookies: 'Cookie policy', allergens: 'Allergens and food safety', a11y: 'Accessibility', legalNotice: 'Legal notice', choices: 'Your privacy choices',

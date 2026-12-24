@@ -94,6 +94,8 @@ html[dir='rtl'] .ftr h2.ftr__h { letter-spacing: 0; font-family: var(--font-body
 .ftr__bar > div { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 @media (hover: hover) { .ftr__bar a:hover { color: var(--accent); } }
 .pillnote { border: 1px solid #3d3126; padding: 3px 10px; border-radius: 999px; font: 500 11.5px var(--font-mono); }
+.ftr__credit { position: relative; z-index: 4; margin: 0; padding-block: 14px 20px; border-top: 1px solid #33291f; text-align: center; font-size: 12.5px; color: #8d7f6e; }
+.ftr__credit a { display: inline-block; padding: 4px 2px; color: #d9ccbb; text-decoration: underline; }
 @media (max-width: 1000px) { .ftr__grid { grid-template-columns: 1fr 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
 

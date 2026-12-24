@@ -60,6 +60,12 @@ export function Footer({ locale }: { locale: Locale }) {
               <a href="#top">{t('ui.backTop')} ↑</a>
             </div>
           </div>
+          <p className="ftr__credit">
+            {t('footer.demoCredit')}{' '}
+            <a href="https://altioagency.com" target="_blank" rel="noopener">
+              Altio
+            </a>
+          </p>
         </div>
       </div>
     </footer>
