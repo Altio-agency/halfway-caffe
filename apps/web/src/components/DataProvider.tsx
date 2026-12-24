@@ -60,7 +60,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         if (j.status === 'fulfilled') n.posts = j.value;
         if (f.status === 'fulfilled') n.faq = f.value;
         if (s.status === 'fulfilled') setCafeOffset(s.value.business.utcOffset);
-        if (s.status === 'fulfilled') n.site = { ...s.value, today: { ...s.value.today, ...(m.status === 'fulfilled' ? m.value.today : {}) } };
+        if (s.status === 'fulfilled') n.site = { ...s.value, business: { ...s.value.business, phone: brand.phone, whatsapp: brand.whatsapp, email: brand.email }, today: { ...s.value.today, ...(m.status === 'fulfilled' ? m.value.today : {}) } };
         return n;
       });
     })();

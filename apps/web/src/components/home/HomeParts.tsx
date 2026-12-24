@@ -8,7 +8,8 @@ import { LocLink } from '../LocLink';
 import { bag } from '@/lib/store';
 import { useLive } from '../DataProvider';
 import { brand } from '@/data/config';
-import { api, errText } from '@/lib/api';
+import { errText } from '@/lib/api';
+import { sendForm } from '@/lib/closing';
 import { cafeParts, isMoroccanPhone } from '@/lib/format';
 
 /* ------------------------------------------------------------------ hero live ticket */
@@ -131,7 +132,7 @@ export function ClubJoin({ onJoined, dark = false }: { onJoined?: (phone: string
       e.preventDefault();
       if (!isMoroccanPhone(v)) { setErr(msgs.phone[locale]); return; }
       setErr('');
-      api.post('/club/join', { phone: v }).then(() => { toast(t('home.club.joined')); onJoined?.(v); setV(''); }).catch((x) => setErr(errText(x, msgs.offline[locale])));
+      sendForm('/club/join', { phone: v }).then(() => { toast(t('home.club.joined')); onJoined?.(v); setV(''); }).catch((x) => setErr(errText(x, msgs.offline[locale])));
     }}>
       <label className="sr-only" htmlFor="club-phone">{t('home.club.phone')}</label>
       <div className="clubjoin__row">

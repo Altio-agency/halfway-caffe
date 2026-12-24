@@ -10,6 +10,8 @@ import { useLive } from '../DataProvider';
 import { bag, useBag } from '@/lib/store';
 import { API_BASE, ApiError, api, errText } from '@/lib/api';
 import { cafeParts, fmtTime, isMoroccanPhone } from '@/lib/format';
+import { TAKEN, markTaken, orderSlots } from '@/lib/closing';
+import { brand } from '@/data/config';
 
 const parseHM = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 const cafeMinutes = (_tz: string) => cafeParts().mins;
@@ -114,6 +116,7 @@ interface SlotDay { date: string; open: boolean; reason?: string; slots: Slot[] 
 
 export function SlotPicker({ value, onChange, type, refreshKey = 0 }: { value: Slot | null; onChange: (s: Slot | null) => void; type: 'pickup' | 'delivery' | 'table'; refreshKey?: number }) {
   const { t, locale } = useI18n();
+  const { site } = useLive();
   const [day, setDay] = useState(0);
   const [shake, setShake] = useState<string | null>(null);
   const [data, setData] = useState<SlotDay | null>(null);
@@ -121,9 +124,10 @@ export function SlotPicker({ value, onChange, type, refreshKey = 0 }: { value: S
   const cb = useRef(onChange); cb.current = onChange;
   useEffect(() => {
     let dead = false; setData(null); setErr('');
+    if (!brand.acceptOrders) { setData(orderSlots(site, type, day)); cb.current(null); return; }
     api.get<SlotDay>(`/slots?type=${type}&day=${day}`).then((d) => { if (!dead) { setData(d); cb.current(null); } }).catch((e) => { if (!dead) setErr(errText(e, OFFLINE[locale])); });
     return () => { dead = true; };
-  }, [day, type, refreshKey, locale]);
+  }, [day, type, refreshKey, locale, site]);
   const free = data?.slots.find((s) => s.left > 0);
   return (
     <div style={{ display: 'grid', gap: 14 }}>
@@ -191,10 +195,16 @@ export function Checkout() {
     if (mode === 'table' && !table.trim()) er.table = t('shop.checkout.errTable');
     if (mode === 'delivery' && addr.trim().length < 6) er.addr = t('shop.checkout.errAddr');
     if (mode === 'delivery' && z && total < z.min) er.zone = t('shop.checkout.errMin', { n: z.min });
-    if (lines.some((l) => !l.api)) { bag.clear(); er.form = OFFLINE[locale]; }
+    if (brand.acceptOrders && lines.some((l) => !l.api)) { bag.clear(); er.form = OFFLINE[locale]; }
     setErrs(er);
     if (Object.keys(er).length) { document.getElementById(`f-${Object.keys(er)[0]}`)?.focus(); return; }
     setBusy(true);
+    if (!brand.acceptOrders) {
+      window.setTimeout(() => {
+        setBusy(false); markTaken(slot!.ts); setSlot(null); setRefresh((n) => n + 1); setErrs({ slot: TAKEN.time[locale], form: TAKEN.time[locale] });
+      }, 600);
+      return;
+    }
     try {
       const r = await api.post<{ ref: string }>('/orders', {
         type: mode, slot: slot!.ts, name: name.trim(), phone, note: note || undefined, table: mode === 'table' ? table : undefined, zone: mode === 'delivery' ? zone : undefined, address: mode === 'delivery' ? addr : undefined,
@@ -267,7 +277,7 @@ export function Checkout() {
           <label htmlFor="promo">{t('shop.checkout.promo')}</label>
           <div style={{ display: 'flex', gap: 8 }}>
             <input id="promo" className="input" style={{ minHeight: 44 }} maxLength={30} value={promo} onChange={(e) => { setPromo(e.target.value); setPromoOk(null); }} placeholder={t('shop.checkout.promoHint')} />
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => { api.get<{ percent: number }>(`/promo?code=${encodeURIComponent(promo.trim())}`).then((r) => { setPromoPct(r.percent); setPromoOk(true); }).catch(() => setPromoOk(false)); }}>{t('shop.checkout.promoApply')}</button>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => { if (!brand.acceptOrders) { const ok = promo.trim().toUpperCase() === 'HALFWAY10'; setPromoPct(ok ? 10 : 0); setPromoOk(ok); return; } api.get<{ percent: number }>(`/promo?code=${encodeURIComponent(promo.trim())}`).then((r) => { setPromoPct(r.percent); setPromoOk(true); }).catch(() => setPromoOk(false)); }}>{t('shop.checkout.promoApply')}</button>
           </div>
           {promoOk === true && <p className="field-hint" style={{ color: 'var(--ok)' }}>{t('shop.checkout.promoOk').replace('10%', `${promoPct}%`)}</p>}
           {promoOk === false && <p className="field-error">{t('shop.checkout.promoBad')}</p>}

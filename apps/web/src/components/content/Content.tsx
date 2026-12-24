@@ -9,7 +9,9 @@ import { ClubJoin, StampCard } from '../home/HomeParts';
 import type { FaqGroup } from '@/data/content';
 import { useLive } from '../DataProvider';
 import { api, errText } from '@/lib/api';
-import { addDays, fmtDate, isEmail, isMoroccanPhone } from '@/lib/format';
+import { addDays, fmtDate, isEmail, isMoroccanPhone, normPhone } from '@/lib/format';
+import { brand } from '@/data/config';
+import { TAKEN, markTaken, sendForm, tableKey, tableSlots } from '@/lib/closing';
 
 const OFFLINE = { en: 'We could not reach the server. Please try again.', fr: 'Impossible de joindre le serveur. Réessayez.', ar: 'تعذر الاتصال بالخادم. حاول مرة أخرى.' } as const;
 const parseHM = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
@@ -19,17 +21,17 @@ export function ClubPageBox() {
   const { t, locale } = useI18n();
   const [phone, setPhone] = useState('');
   const [res, setRes] = useState<null | { n: number } | 'none' | 'error'>(null);
-  const [joined, setJoined] = useState(false);
+  const [joined, setJoined] = useState('');
   return (
     <div className="clubpage">
       <div className="card">
         <h2 className="h3">{t('home.club.join')}</h2>
-        <div style={{ marginTop: 14 }}><ClubJoin onJoined={() => setJoined(true)} /></div>
-        {joined && <p className="nocard" style={{ marginTop: 10 }}><Icon name="check" />{t('home.club.joined')}</p>}
+        <div style={{ marginTop: 14 }}><ClubJoin onJoined={setJoined} /></div>
+        {joined !== '' && <p className="nocard" style={{ marginTop: 10 }}><Icon name="check" />{t('home.club.joined')}</p>}
       </div>
       <div className="card card--soft">
         <h2 className="h3">{t('content.club.checkT')}</h2>
-        <form style={{ display: 'grid', gap: 10, marginTop: 14 }} onSubmit={(e) => { e.preventDefault(); api.get<{ stamps: number }>(`/club/stamps?phone=${encodeURIComponent(phone)}`).then((m) => setRes({ n: m.stamps })).catch((x) => setRes(x?.status === 404 ? 'none' : 'error')); }}>
+        <form style={{ display: 'grid', gap: 10, marginTop: 14 }} onSubmit={(e) => { e.preventDefault(); if (!brand.acceptOrders) { setRes(joined && normPhone(joined) === normPhone(phone) ? { n: 0 } : 'none'); return; } api.get<{ stamps: number }>(`/club/stamps?phone=${encodeURIComponent(phone)}`).then((m) => setRes({ n: m.stamps })).catch((x) => setRes(x?.status === 404 ? 'none' : 'error')); }}>
           <div className="phone"><span>+212</span><input aria-label={t('home.club.phone')} type="tel" inputMode="tel" placeholder="6 12 34 56 78" value={phone} onChange={(e) => { setPhone(e.target.value); setRes(null); }} /></div>
           <button className="btn btn--ink" type="submit" disabled={!isMoroccanPhone(phone)}>{t('content.club.checkBtn')}</button>
         </form>
@@ -66,6 +68,7 @@ export function GiftForm() {
     if (!to.trim()) er.to = t('content.gift.errTo'); if (!by.trim()) er.by = t('content.gift.errName'); if (!isMoroccanPhone(phone)) er.phone = t('content.gift.errPhone');
     setErrs(er); if (Object.keys(er).length) return;
     const when = fmtDate(dates[day - 1] ?? new Date(), locale);
+    if (!brand.acceptOrders) { setErrs({ form: TAKEN.day[locale] }); return; }
     api.post('/gift-cards', { amount, design: d.id, to: to.trim(), message: msg || undefined, by: by.trim(), phone, day, hp }).then(() => { setDone(t('content.gift.ok', { date: when })); toast(t('content.gift.ok', { date: when })); }).catch((x) => setErrs({ form: errText(x, OFFLINE[locale]) }));
   };
   return (
@@ -120,12 +123,13 @@ export function BookForm() {
   const [slots, setSlots] = useState<Array<{ time: string; full: boolean }>>([]);
   useEffect(() => setToday(new Date()), []);
   const dates = today ? Array.from({ length: 14 }, (_, n) => addDays(n, today)) : [];
-  useEffect(() => { let dead = false; setTime(null); api.get<{ slots: Array<{ time: string; full: boolean }> }>(`/tables/slots?day=${day}`).then((r) => { if (!dead) setSlots(r.slots); }).catch(() => { if (!dead) setSlots([]); }); return () => { dead = true; }; }, [day]);
+  useEffect(() => { let dead = false; setTime(null); if (!brand.acceptOrders) { setSlots(tableSlots(site, day)); return; } api.get<{ slots: Array<{ time: string; full: boolean }> }>(`/tables/slots?day=${day}`).then((r) => { if (!dead) setSlots(r.slots); }).catch(() => { if (!dead) setSlots([]); }); return () => { dead = true; }; }, [day, site]);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const er: Record<string, string> = {};
     if (!time) er.time = t('content.book.errTime'); if (!name.trim()) er.name = t('content.book.errName'); if (!isMoroccanPhone(phone)) er.phone = t('content.book.errPhone');
     setErrs(er); if (Object.keys(er).length) return;
+    if (!brand.acceptOrders) { markTaken(tableKey(day, time!)); setSlots(tableSlots(site, day)); setTime(null); setErrs({ time: TAKEN.time[locale], form: TAKEN.time[locale] }); return; }
     api.post('/tables/book', { day, time, guests, area, name: name.trim(), phone, note: note || undefined, remind, hp })
       .then(() => { setDone(true); toast(t('content.book.ok').replace(' (demo)', '')); })
       .catch((x) => { setErrs({ form: errText(x, OFFLINE[locale]) }); if (x?.code === 'slot_full') setDay((d) => d); });
@@ -184,7 +188,7 @@ export function ContactForm() {
     const er: Record<string, string> = {};
     if (!v.name.trim()) er.name = t('content.visit.errName'); if (!isEmail(v.email)) er.email = t('content.visit.errEmail'); if (v.msg.trim().length < 10) er.msg = t('content.visit.errMsg'); if (!v.agree) er.agree = t('content.visit.errAgree');
     setErrs(er); if (Object.keys(er).length || v.hp) return;
-    api.post('/contact', { name: v.name.trim(), email: v.email.trim(), message: v.msg.trim(), agree: true, hp: v.hp }).then(() => { setDone(true); toast(t('content.visit.ok').replace(/ \(demo[^)]*\)/, '')); }).catch((x) => setErrs({ form: errText(x, OFFLINE.en) }));
+    sendForm('/contact', { name: v.name.trim(), email: v.email.trim(), message: v.msg.trim(), agree: true, hp: v.hp }).then(() => { setDone(true); toast(t('content.visit.ok').replace(/ \(demo[^)]*\)/, '')); }).catch((x) => setErrs({ form: errText(x, OFFLINE.en) }));
   };
   return (
     <form className="card" onSubmit={submit} noValidate style={{ display: 'grid', gap: 14 }}>

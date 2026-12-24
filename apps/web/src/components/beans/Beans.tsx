@@ -11,6 +11,8 @@ import { useLive, type LiveCupping } from '../DataProvider';
 import { api, errText } from '@/lib/api';
 import { addDays, fmtDate, isMoroccanPhone } from '@/lib/format';
 import { t3 } from '@/data/menu';
+import { brand } from '@/data/config';
+import { TAKEN } from '@/lib/closing';
 
 type Cupping = LiveCupping;
 const cupDate = (c: Cupping, base = new Date()) => (c.startsAt ? new Date(c.startsAt) : addDays(c.daysFromNow, base));
@@ -89,6 +91,7 @@ export function PlanBuilder() {
         if (name.trim().length < 2) { setErr(t('beans.c.errName')); return; }
         if (!isMoroccanPhone(phone)) { setErr(t('beans.c.errPhone')); return; }
         setErr('');
+        if (!brand.acceptOrders) { setErr(TAKEN.day[locale]); return; }
         api.post('/plans', { name: name.trim(), phone, bean, every, day }).then(() => { toast(t('beans.plan.done').replace(' (demo)', '')); setName(''); setPhone(''); }).catch((x) => setErr(errText(x, 'Server unreachable')));
       }}>
         <div className="field"><label htmlFor="pb">{t('beans.plan.pick')}</label>
@@ -212,7 +215,7 @@ export function CuppingCard({ c, i = 0 }: { c: Cupping; i?: number }) {
 }
 
 export function CuppingBooking({ c }: { c: Cupping }) {
-  const { t, money } = useI18n();
+  const { t, money, locale } = useI18n();
   const { toast } = useUI();
   const [guests, setGuests] = useState(1);
   const [hp, setHp] = useState(''); const [fail, setFail] = useState('');
@@ -227,6 +230,7 @@ export function CuppingBooking({ c }: { c: Cupping }) {
     if (name.trim().length < 2) er.name = t('beans.c.errName');
     if (!isMoroccanPhone(phone)) er.phone = t('beans.c.errPhone');
     setErrs(er); if (Object.keys(er).length) return;
+    if (!brand.acceptOrders) { setFail(TAKEN.seat[locale]); return; }
     api.post<{ waitlist: boolean }>(`/cuppings/${c.id}/book`, { name: name.trim(), phone, guests, hp }).then((r) => { setDone(true); setFail(''); toast(r.waitlist ? t('beans.c.okWl').replace(' (demo)', '') : t('beans.c.ok').replace(' (demo)', '')); }).catch((x) => setFail(errText(x, 'Server unreachable')));
   };
   return (

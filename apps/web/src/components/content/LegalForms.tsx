@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { useI18n, useUI } from '../AppProviders';
 import { Icon } from '../Icon';
 import { getConsent, setConsent, logConsent } from '@/lib/consent';
-import { api, errText } from '@/lib/api';
+import { errText } from '@/lib/api';
+import { sendForm } from '@/lib/closing';
 import { isMoroccanPhone } from '@/lib/format';
 
 export function CookiePrefs() {
@@ -44,7 +45,7 @@ export function DataRequestForm() {
       e.preventDefault();
       if (!isMoroccanPhone(phone)) { setErr(t('legal.req.errPhone')); return; }
       setErr('');
-      api.post('/data-requests', { kind, phone, email: email || undefined, details: d || undefined }).then(() => { setDone(true); toast(t('legal.req.ok').replace(' (demo)', '')); }).catch((x) => setErr(errText(x, 'Server unreachable')));
+      sendForm('/data-requests', { kind, phone, email: email || undefined, details: d || undefined }).then(() => { setDone(true); toast(t('legal.req.ok').replace(' (demo)', '')); }).catch((x) => setErr(errText(x, 'Server unreachable')));
     }}>
       <h2 className="h3">{t('legal.req.t')}</h2>
       <p className="muted">{t('legal.req.lead')}</p>

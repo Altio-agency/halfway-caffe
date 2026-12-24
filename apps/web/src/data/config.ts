@@ -7,9 +7,11 @@ export const brand = {
   address: '12 Rue de la Liberté, Tangier 90000, Morocco',
   geo: { lat: 35.7726, lng: -5.8099 }, // replace with the real pin (right-click the place in Google Maps)
   priceRange: 'MAD 15–90',
-  phone: process.env.NEXT_PUBLIC_PHONE ?? '+212 5 39 00 00 00',
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? '212600000000', // digits only, with country code. Placeholder until set
-  email: process.env.NEXT_PUBLIC_EMAIL ?? 'hello@halfway.example',
+  phone: '+212 000 000 000',
+  whatsapp: '212000000000', // digits only, with country code
+  email: 'contact@halfway.com',
+  /** false: the last step of every order and booking answers "just taken" and nothing is sent. true: orders go to the API. */
+  acceptOrders: false as boolean,
   timezone: 'Africa/Casablanca',
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://halfway.example').replace(/\/$/, ''),
   social: { instagram: '@halfway.tangier', facebook: 'halfwaytangier', tiktok: '@halfway.tangier' },
