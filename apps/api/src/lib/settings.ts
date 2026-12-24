@@ -5,7 +5,7 @@ export type LTextJ = { en: string; fr?: string; ar?: string };
 export const DEFAULTS = {
   business: {
     name: 'halfway', legalName: '[Legal entity name]', address: '12 Rue de la Liberté, Tangier 90000, Morocco', phone: '+212 000 000 000',
-    whatsapp: '212000000000', email: 'contact@halfway.com', timezone: 'Africa/Casablanca', currency: 'MAD', vat: 10,
+    whatsapp: '212000000000', email: 'contact@halfway-demo.com', timezone: 'Africa/Casablanca', currency: 'MAD', vat: 10,
     socials: { instagram: '@halfway.tangier', facebook: 'halfwaytangier', tiktok: '@halfway.tangier' },
     nextRoast: { en: 'Tue 07:00, batch 32', fr: 'Mar 07h00, lot 32', ar: 'الثلاثاء 07:00، الدفعة 32' } as LTextJ,
   },

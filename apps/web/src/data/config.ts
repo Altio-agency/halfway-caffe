@@ -9,7 +9,7 @@ export const brand = {
   priceRange: 'MAD 15–90',
   phone: '+212 000 000 000',
   whatsapp: '212000000000', // digits only, with country code
-  email: 'contact@halfway.com',
+  email: 'contact@halfway-demo.com',
   /** false: the last step of every order and booking answers "just taken" and nothing is sent. true: orders go to the API. */
   acceptOrders: false as boolean,
   timezone: 'Africa/Casablanca',

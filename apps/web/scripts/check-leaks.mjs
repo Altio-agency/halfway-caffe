@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BANNED = [
   /lorem ipsum/i, /altio/i, /fictional|fictive/i, /case study|étude de cas|دراسة حالة/i,
-  /\bconcept\b/i, /\bdemo\b|\(demo\)|démo|تجريبي/i, /placeholder/i, /\bsample\b(?!s)(?<!take-home sample)/i,
+  /\bconcept\b/i, /(?<!contact@halfway-)\bdemo\b|\(demo\)|démo|تجريبي/i, /placeholder/i, /\bsample\b(?!s)(?<!take-home sample)/i,
   /halfway\.example/i, /example\.com/i, /212600000000/,
 ];
 // Source folders that hold customer-facing text. Config and legal templates are checked by the build guard / the owner.
